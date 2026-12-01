@@ -110,7 +110,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 
 <section class="screen" id="s-jobs">
   <div class="panel"><h2>Small jobs</h2>
-    <p class="note" style="margin:0 0 6px">Price one job, or add several. Enter the size in m². Leave a job at 0 if you do not need it. The area factor and the VAT choice come from your current project.</p>
+    <p class="note" style="margin:0 0 6px">Price one job, or add several. Enter the size in m². Leave a job at 0 if you do not need it. Jobs include prep and paint, tiling, floors, plaster, ceilings, roofs, bathrooms, kitchens, geysers, doors, windows, fencing, paving and cornices. The area factor and the VAT choice come from your current project.</p>
     <div id="sjHead"></div>
   </div>
   <div class="panel"><h2>Prep and paint</h2>
@@ -158,6 +158,62 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       <div class="f"><label for="sj_roofM2">Roof area (m²)</label><input id="sj_roofM2" data-sj="roofM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Surface of the roof, not the floor below it. For replacing a roof use Re-roof on the Project tab.</div></div>
     </div>
     <div id="sjo_roof" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Bathroom refit</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_bathN">Number of bathrooms</label><input id="sj_bathN" data-sj="bathN" type="number" inputmode="decimal" min="0" step="1"><div class="hint">Full strip-out and refit: tiles, sanitaryware, plumbing and finishing. Basic is a small simple bathroom, Premium is a large or high-end one.</div></div>
+      <div class="f"><label for="sj_bathQ">Quality</label><select id="sj_bathQ" data-sj="bathQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_bath" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Kitchen refit</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_kitN">Number of kitchens</label><input id="sj_kitN" data-sj="kitN" type="number" inputmode="decimal" min="0" step="1"><div class="hint">Cupboards, countertops, fitting and basic plumbing and electrical. Appliances are not included.</div></div>
+      <div class="f"><label for="sj_kitQ">Quality</label><select id="sj_kitQ" data-sj="kitQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_kit" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Geyser</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_geyN">Number of geysers</label><input id="sj_geyN" data-sj="geyN" type="number" inputmode="decimal" min="0" step="1"><div class="hint">Basic: 150 L electric, installed. Standard: 200 L electric, installed. Premium: full solar water heating system.</div></div>
+      <div class="f"><label for="sj_geyQ">Quality</label><select id="sj_geyQ" data-sj="geyQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_gey" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Doors, supplied and fitted</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_doorN">Number of doors</label><input id="sj_doorN" data-sj="doorN" type="number" inputmode="decimal" min="0" step="1"><div class="hint">Basic: hollow-core interior door. Standard: solid interior door. Premium: exterior or security door.</div></div>
+      <div class="f"><label for="sj_doorQ">Quality</label><select id="sj_doorQ" data-sj="doorQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_door" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Windows, supplied and fitted</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_winN">Number of windows</label><input id="sj_winN" data-sj="winN" type="number" inputmode="decimal" min="0" step="1"><div class="hint">Standard aluminium windows, replaced. Basic is a small window, Premium a large or specialised one.</div></div>
+      <div class="f"><label for="sj_winQ">Quality</label><select id="sj_winQ" data-sj="winQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_win" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Fencing</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_fenceN">Length of fence (metres)</label><input id="sj_fenceN" data-sj="fenceN" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Basic: welded or diamond mesh. Standard: palisade. Premium: heavier palisade or decorative fencing. Gates are extra.</div></div>
+      <div class="f"><label for="sj_fenceQ">Quality</label><select id="sj_fenceQ" data-sj="fenceQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_fence" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Paving</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_pavN">Area to pave (m²)</label><input id="sj_pavN" data-sj="pavN" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Paving bricks, bedding and laying. Basic is plain pavers, Premium is decorative or heavy-duty.</div></div>
+      <div class="f"><label for="sj_pavQ">Quality</label><select id="sj_pavQ" data-sj="pavQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_pav" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Cornices</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_corN">Length of cornice (metres)</label><input id="sj_corN" data-sj="corN" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Plaster or polystyrene cornice fitted, not painted. Painting is under Prep and paint.</div></div>
+      <div class="f"><label for="sj_corQ">Quality</label><select id="sj_corQ" data-sj="corQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_cor" style="margin-top:12px"></div>
   </div>
 </section>
 
@@ -230,7 +286,7 @@ var DEF_RATES={
  kit:{"Basic":60000,"Standard":110000,"High-end":220000},
  roof:{"Basic":650,"Standard":900,"High-end":1400},
  renoShare:0.8,vat:0.15,
- sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75}},
+ sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75},unit:{bath:{"Basic":25000,"Standard":45000,"Premium":75000},kit:{"Basic":45000,"Standard":120000,"Premium":300000},gey:{"Basic":7000,"Standard":9500,"Premium":25000},door:{"Basic":1750,"Standard":3250,"Premium":6000},win:{"Basic":3000,"Standard":4500,"Premium":6500},fence:{"Basic":600,"Standard":1100,"Premium":1800},pav:{"Basic":400,"Standard":550,"Premium":800},cor:{"Basic":60,"Standard":90,"Premium":150}}},
  areas:[["Helderberg / Cape Town",1],["Other Western Cape (rough)",0.9],["KwaZulu-Natal (rough)",0.98],["Gauteng (rough)",0.88],["Free State (rough)",0.75],["Eastern Cape (rough)",0.72],["Northern Cape (rough)",0.69],["Mpumalanga (rough)",0.61],["Limpopo (rough)",0.56],["North West (rough)",0.54]],
  elements:[["Foundations and floor slab",0.10],["Brickwork and walls",0.14],["Roof structure and covering",0.14],["Ceiling and insulation",0.04],["Structural extras (lintels, steel, damp-proofing)",0.03],["Plaster and paint",0.12],["Flooring",0.14],["Windows and doors",0.12],["Electrical (DB, plugs, lights)",0.10],["Skirtings, cornices and sundries",0.07]]
 };
@@ -293,7 +349,7 @@ function row(a,b,c,cls){return "<tr"+(cls?" class=\""+cls+"\"":"")+"><td>"+a+(b?
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
 
-var SJ_DEFAULT={paintM2:50,paintWhere:"Interior",paintPrep:"Normal",paintCoats:2,paintQ:"Standard",tileM2:0,tileWhere:"Floor",tileQ:"Standard",tileLevel:"No",floorM2:0,floorQ:"Standard",plasterM2:0,plasterType:"Plaster",ceilM2:0,ceilQ:"Standard",roofM2:0};
+var SJ_DEFAULT={paintM2:50,paintWhere:"Interior",paintPrep:"Normal",paintCoats:2,paintQ:"Standard",tileM2:0,tileWhere:"Floor",tileQ:"Standard",tileLevel:"No",floorM2:0,floorQ:"Standard",plasterM2:0,plasterType:"Plaster",ceilM2:0,ceilQ:"Standard",roofM2:0,bathN:0,bathQ:"Standard",kitN:0,kitQ:"Standard",geyN:0,geyQ:"Standard",doorN:0,doorQ:"Standard",winN:0,winQ:"Standard",fenceN:0,fenceQ:"Standard",pavN:0,pavQ:"Standard",corN:0,corQ:"Standard"};
 function SJ(p){if(!p.sj)p.sj={};for(var k in SJ_DEFAULT){if(p.sj[k]===undefined)p.sj[k]=SJ_DEFAULT[k]}return p.sj}
 function calcSJ(p){
  var s=SJ(p),r=store.rates.sj,f=factor(p),k=f*(p.vat==="Yes"?1+store.rates.vat:1),J={},tot=0;
@@ -311,15 +367,18 @@ function calcSJ(p){
  job("ceil",[["Ceiling boards and fitting",a+" m² x "+R(r.ceil[s.ceilQ]),a*r.ceil[s.ceilQ]]]);
  a=num(s.roofM2);
  job("roof",[["Roof paint and labour",a+" m² x "+R(r.roof.paint),a*r.roof.paint]]);
+ var UN={"bath": ["bathroom"], "kit": ["kitchen"], "gey": ["geyser"], "door": ["door"], "win": ["window"], "fence": ["metre"], "pav": ["m\u00b2"], "cor": ["metre"]};
+ for(var uk in UN){var n=num(s[uk+"N"]),rt=r.unit[uk][s[uk+"Q"]];job(uk,[["Supplied and fitted / laid",n+" "+UN[uk][0]+" x "+R(rt),n*rt]])}
  return {J:J,total:tot,low:Math.round(tot*0.9),high:Math.round(tot*1.25),f:f,vat:p.vat==="Yes"}
 }
+var SJU={bath:"bathroom",kit:"kitchen",gey:"geyser",door:"door",win:"window",fence:"metre",pav:"m²",cor:"metre"};
 function sjRows(key,c,sizeKey){
  var j=c.J[key],a=num(SJ(P())[sizeKey]);
  if(!(a>0))return "<p class=\"note\">Enter a size above to see the cost.</p>";
  var h="<table><tbody>";j.lines.forEach(function(l){h+=row(l[0],l[1],R(l[2]))});
  h+=row("Estimated cost","Most likely figure",R(j.amt),"tot");
  h+=row("Likely range","10% below to 25% above",R(j.amt*0.9)+" to "+R(j.amt*1.25));
- h+=row("Cost per m²","",R(j.amt/a));
+ h+=row("Cost per "+(SJU[key]||"m²"),"",R(j.amt/a));
  if(key==="paint")h+=row("Paint to buy","Rounded up to whole litres",j.litres+" litres");
  return h+"</tbody></table>"
 }
@@ -327,13 +386,13 @@ function renderJobs(){
  var p=P(),c=calcSJ(p),s=SJ(p);
  var h="<div class=\"stat\"><span>All the jobs below together</span><b style=\"color:var(--accent);font-size:1.15rem\">"+R(c.total)+"</b></div><div class=\"stat\"><span>Likely range</span><b>"+R(c.low)+" to "+R(c.high)+"</b></div><p class=\"note\">"+esc(p.loc)+" (factor "+c.f+")"+(c.vat?", VAT added":", rates include VAT")+". Change these on the Project tab.</p>";
  $("sjHead").innerHTML=h;
- $("sjo_paint").innerHTML=sjRows("paint",c,"paintM2");$("sjo_tile").innerHTML=sjRows("tile",c,"tileM2");$("sjo_floor").innerHTML=sjRows("floor",c,"floorM2");$("sjo_plaster").innerHTML=sjRows("plaster",c,"plasterM2");$("sjo_ceil").innerHTML=sjRows("ceil",c,"ceilM2");$("sjo_roof").innerHTML=sjRows("roof",c,"roofM2")
+ $("sjo_paint").innerHTML=sjRows("paint",c,"paintM2");$("sjo_tile").innerHTML=sjRows("tile",c,"tileM2");$("sjo_floor").innerHTML=sjRows("floor",c,"floorM2");$("sjo_plaster").innerHTML=sjRows("plaster",c,"plasterM2");$("sjo_ceil").innerHTML=sjRows("ceil",c,"ceilM2");$("sjo_roof").innerHTML=sjRows("roof",c,"roofM2");$("sjo_bath").innerHTML=sjRows("bath",c,"bathN");$("sjo_kit").innerHTML=sjRows("kit",c,"kitN");$("sjo_gey").innerHTML=sjRows("gey",c,"geyN");$("sjo_door").innerHTML=sjRows("door",c,"doorN");$("sjo_win").innerHTML=sjRows("win",c,"winN");$("sjo_fence").innerHTML=sjRows("fence",c,"fenceN");$("sjo_pav").innerHTML=sjRows("pav",c,"pavN");$("sjo_cor").innerHTML=sjRows("cor",c,"corN")
 }
 function fillJobs(){var s=SJ(P());Array.prototype.forEach.call(document.querySelectorAll("[data-sj]"),function(e){e.value=s[e.getAttribute("data-sj")]})}
-var SJR=[["Paint: labour per coat, inside (per m²)","paint.labInt"],["Paint: labour per coat, outside (per m²)","paint.labExt"],["Prep: light (per m²)","paint.prep.Light"],["Prep: normal (per m²)","paint.prep.Normal"],["Prep: heavy (per m²)","paint.prep.Heavy"],["Paint: basic (per litre)","paint.price.Basic"],["Paint: standard (per litre)","paint.price.Standard"],["Paint: premium (per litre)","paint.price.Premium"],["Outside paint costs this many times more","paint.extMult"],["Coverage inside (m² per litre per coat)","paint.covInt"],["Coverage outside (m² per litre per coat)","paint.covExt"],["Masking and sundries (per m²)","paint.sundries"],["Tile: basic (per m²)","tile.price.Basic"],["Tile: standard (per m²)","tile.price.Standard"],["Tile: premium (per m²)","tile.price.Premium"],["Tile waste (share, 0.1 = 10%)","tile.waste"],["Tiler labour, floor (per m²)","tile.labFloor"],["Tiler labour, wall (per m²)","tile.labWall"],["Adhesive and grout (per m²)","tile.adhesive"],["Levelling before tiling (per m²)","tile.level"],["Laminate: basic (per m²)","floor.price.Basic"],["Laminate: standard (per m²)","floor.price.Standard"],["Laminate: premium (per m²)","floor.price.Premium"],["Laminate waste (share, 0.1 = 10%)","floor.waste"],["Laminate fitting labour (per m²)","floor.labour"],["Underlay (per m²)","floor.underlay"],["Plaster (per m²)","plaster.plaster"],["Skim (per m²)","plaster.skim"],["Ceiling: basic (per m²)","ceil.Basic"],["Ceiling: standard (per m²)","ceil.Standard"],["Ceiling: premium (per m²)","ceil.Premium"],["Roof repaint (per m²)","roof.paint"]];
+var SJR=[["Paint: labour per coat, inside (per m²)","paint.labInt"],["Paint: labour per coat, outside (per m²)","paint.labExt"],["Prep: light (per m²)","paint.prep.Light"],["Prep: normal (per m²)","paint.prep.Normal"],["Prep: heavy (per m²)","paint.prep.Heavy"],["Paint: basic (per litre)","paint.price.Basic"],["Paint: standard (per litre)","paint.price.Standard"],["Paint: premium (per litre)","paint.price.Premium"],["Outside paint costs this many times more","paint.extMult"],["Coverage inside (m² per litre per coat)","paint.covInt"],["Coverage outside (m² per litre per coat)","paint.covExt"],["Masking and sundries (per m²)","paint.sundries"],["Tile: basic (per m²)","tile.price.Basic"],["Tile: standard (per m²)","tile.price.Standard"],["Tile: premium (per m²)","tile.price.Premium"],["Tile waste (share, 0.1 = 10%)","tile.waste"],["Tiler labour, floor (per m²)","tile.labFloor"],["Tiler labour, wall (per m²)","tile.labWall"],["Adhesive and grout (per m²)","tile.adhesive"],["Levelling before tiling (per m²)","tile.level"],["Laminate: basic (per m²)","floor.price.Basic"],["Laminate: standard (per m²)","floor.price.Standard"],["Laminate: premium (per m²)","floor.price.Premium"],["Laminate waste (share, 0.1 = 10%)","floor.waste"],["Laminate fitting labour (per m²)","floor.labour"],["Underlay (per m²)","floor.underlay"],["Plaster (per m²)","plaster.plaster"],["Skim (per m²)","plaster.skim"],["Ceiling: basic (per m²)","ceil.Basic"],["Ceiling: standard (per m²)","ceil.Standard"],["Ceiling: premium (per m²)","ceil.Premium"],["Roof repaint (per m²)","roof.paint"],["Bathroom refit: basic (each)","unit.bath.Basic"],["Bathroom refit: standard (each)","unit.bath.Standard"],["Bathroom refit: premium (each)","unit.bath.Premium"],["Kitchen refit: basic (each)","unit.kit.Basic"],["Kitchen refit: standard (each)","unit.kit.Standard"],["Kitchen refit: premium (each)","unit.kit.Premium"],["Geyser, installed: basic (each)","unit.gey.Basic"],["Geyser, installed: standard (each)","unit.gey.Standard"],["Geyser, installed: premium (each)","unit.gey.Premium"],["Door, supplied and fitted: basic (each)","unit.door.Basic"],["Door, supplied and fitted: standard (each)","unit.door.Standard"],["Door, supplied and fitted: premium (each)","unit.door.Premium"],["Window, supplied and fitted: basic (each)","unit.win.Basic"],["Window, supplied and fitted: standard (each)","unit.win.Standard"],["Window, supplied and fitted: premium (each)","unit.win.Premium"],["Fencing: basic (per metre)","unit.fence.Basic"],["Fencing: standard (per metre)","unit.fence.Standard"],["Fencing: premium (per metre)","unit.fence.Premium"],["Paving: basic (per m²)","unit.pav.Basic"],["Paving: standard (per m²)","unit.pav.Standard"],["Paving: premium (per m²)","unit.pav.Premium"],["Cornice: basic (per metre)","unit.cor.Basic"],["Cornice: standard (per metre)","unit.cor.Standard"],["Cornice: premium (per metre)","unit.cor.Premium"]];
 function sjGet(path){var o=store.rates.sj,a=path.split(".");for(var i=0;i<a.length;i++)o=o[a[i]];return o}
 function sjSet(path,v){var o=store.rates.sj,a=path.split(".");for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
-function sjRateTable(){return "<h2 style=\"margin:18px 0 8px\">Small job rates</h2><p class=\"note\" style=\"margin:0 0 8px\">Used on the Jobs tab. Change them if you have local prices.</p><table><tbody>"+SJR.map(function(x){return "<tr><td>"+esc(x[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-sjr=\""+x[1]+"\" value=\""+sjGet(x[1])+"\" style=\"width:84px;text-align:right\"></td></tr>"}).join("")+"</tbody></table><p class=\"note\">Sources for small jobs: Kandua and ProCompare South Africa cost guides (2026): painting R63 to R250 per m² all in, painter labour R40 to R95 per m², tiling labour R150 to R300 per m², laminate fitting R80 to R150 per m², ceiling work R250 to R450 per m², roof painting R50 to R100 per m². Plaster and skim rates are indicative and not taken from a published guide. Replace them with your own quotes.</p>"}
+function sjRateTable(){return "<h2 style=\"margin:18px 0 8px\">Small job rates</h2><p class=\"note\" style=\"margin:0 0 8px\">Used on the Jobs tab. Change them if you have local prices.</p><table><tbody>"+SJR.map(function(x){return "<tr><td>"+esc(x[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-sjr=\""+x[1]+"\" value=\""+sjGet(x[1])+"\" style=\"width:84px;text-align:right\"></td></tr>"}).join("")+"</tbody></table><p class=\"note\">Sources for small jobs: Kandua and ProCompare South Africa cost guides (2026): painting R63 to R250 per m² all in, painter labour R40 to R95 per m², tiling labour R150 to R300 per m², laminate fitting R80 to R150 per m², ceiling work R250 to R450 per m², roof painting R50 to R100 per m². Kitchen, bathroom, geyser, door, window and fencing rates follow Kandua and ProCompare 2026 ranges (bathroom R19 000 to R69 000, kitchen R45 000 to R300 000, geyser R7 000 to R11 000 for 150 L installed, doors R1 000 to R6 000, windows R3 000 to R6 000, palisade fencing R1 100 to R2 400 per metre). Plaster, skim, paving and cornice rates are indicative and not taken from a published guide. Replace them with your own quotes.</p>"}
 function renderAll(){
  var p=P(),c=calc(p),b=bond(p,c);
  $("heroName").textContent=p.name||"Estimated total";
