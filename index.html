@@ -38,9 +38,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.sub td{font-weight:700;background:var(--bg2)}tr.tot td{font-weight:700;color:var(--accent);font-size:1.02rem}
 td .b{display:block;color:var(--muted);font-size:.78rem}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg2);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px 2px;font-size:.72rem;border-radius:8px;min-width:0}
-.tabs button[aria-selected=true]{color:var(--accent);background:var(--surface2);font-weight:700}
-.tabs button span{display:block;font-size:1.15rem;line-height:1.1}
+.tabs{gap:4px}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 0;font-size:.66rem;font-weight:600;border-radius:10px;min-width:0;letter-spacing:-.01em}
+.tabs button[aria-selected=true]{color:var(--accent-fg);background:var(--accent);border-color:var(--accent);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tabs button span{display:block;font-size:1.15rem;line-height:1.1;color:var(--accent)}
+@media(max-width:360px){.tabs{gap:3px;padding-left:4px;padding-right:4px}.tabs button{font-size:.58rem}}
+.tabs button[aria-selected=true] span{color:var(--accent-fg)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700}
 .ok{background:var(--okbg);color:var(--accent)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}
