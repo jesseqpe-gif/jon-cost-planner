@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JON Cost Planner</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#030a06"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cost Planner"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#030a06;--bg2:#07140d;--surface:#0a1b12;--surface2:#10281a;--line:#1c3d2c;--fg:#f1f5ef;--muted:#9db5a4;--accent:#6fcf7a;--accent-fg:#07170d;--warn:#f2a65a;--bad:#ef7a6b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0}
+.app{max-width:760px;margin:0 auto;padding:0 16px 96px}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mark{font:700 2rem/1 "Space Grotesk",Inter,sans-serif;color:var(--accent);letter-spacing:-.03em}
+.mark small{display:block;font:500 .62rem/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.proj{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+select,input[type=text],input[type=number]{font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.proj select{width:auto;max-width:210px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:9px 14px}
+button.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+button.sm{padding:6px 10px;font-size:.85rem}
+.hero{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.hero .l{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero .big{font:700 clamp(2.2rem,10vw,3.4rem)/1.05 "Space Grotesk",Inter,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.hero .r{font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}.hero .r span,.hero .s{color:var(--muted);font-weight:400;font-size:.88rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.panel h2{font-size:1.05rem;margin-bottom:12px}
+.panel p.note,.note{color:var(--muted);font-size:.84rem;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.f{min-width:0}.f label,.cap{display:block;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.f .hint{color:var(--muted);font-size:.78rem;margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{padding:12px 6px;text-align:center}.seg button[aria-pressed=true]{border-color:var(--accent);background:var(--bg2);color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{font-weight:700;background:var(--bg2)}tr.tot td{font-weight:700;color:var(--accent);font-size:1.02rem}
+td .b{display:block;color:var(--muted);font-size:.78rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg2);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px 2px;font-size:.72rem;border-radius:8px;min-width:0}
+.tabs button[aria-selected=true]{color:var(--accent);background:var(--surface2);font-weight:700}
+.tabs button span{display:block;font-size:1.15rem;line-height:1.1}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700}
+.ok{background:#12351f;color:var(--accent)}.bad{background:#3a1a16;color:var(--bad)}.warn{background:#3a2a12;color:var(--warn)}
+.chk{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}.chk .w{color:var(--muted);font-size:.8rem;grid-column:1/-1;margin-top:-4px}
+.chk select{width:96px}.chk input[type=number]{width:130px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three .cap{margin:0 0 2px}
+.fine{color:var(--muted);font-size:.78rem;margin-top:18px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.stat b{font-variant-numeric:tabular-nums}
+.screen{display:none}.screen.on{display:block}
+.print{display:none}
+@media print{body{background:#fff;color:#000}.app>*:not(.print){display:none!important}.tabs{display:none}.print{display:block;color:#000;font:12pt/1.4 Arial,sans-serif}.print h1{font-size:18pt}.print table{font-size:10pt}.print td,.print th{border-color:#bbb;color:#000}.print th{color:#444}}
+</style></head>
+<body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:#030a06;color:#f1f5ef;display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div style="font:700 2.2rem/1 system-ui;color:#6fcf7a;margin-bottom:6px">JON</div><div style="color:#9db5a4;margin-bottom:18px">Cost Planner. Enter the access code from your download.</div><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="Access code" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1c3d2c;background:#10281a;color:#f1f5ef;font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#6fcf7a;color:#07170d;font:600 1rem system-ui">Open</button><div id="ge" style="color:#ef7a6b;margin-top:10px;min-height:1.2em"></div></form></div>
+<script>(function(){var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+var g=document.getElementById("gate");function ok(){g.style.display="none"}
+var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+if(saved===H){ok()}else{g.style.display="flex";document.getElementById("gf").addEventListener("submit",function(e){e.preventDefault();sha(document.getElementById("gc").value.trim().toUpperCase()).then(function(h){if(h===H){try{localStorage.setItem(K,H)}catch(e){}ok()}else{document.getElementById("ge").textContent="That code is not right. Check your download."}})})}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();</script>
+<div class="app" id="app">
+<header class="top">
+  <div class="mark">JON<small>Cost planner</small></div>
+  <div class="proj">
+    <select id="projSel" aria-label="Choose project"></select>
+    <button class="sm" id="newBtn" type="button">New</button>
+    <button class="sm" id="dupBtn" type="button">Copy</button>
+    <button class="sm" id="delBtn" type="button">Delete</button>
+  </div>
+</header>
+
+<div class="hero" aria-live="polite">
+  <div class="l" id="heroName">Estimated total</div>
+  <div class="big" id="heroBig">R0</div>
+  <div class="r" id="heroRange"></div>
+  <div class="s" id="heroSub"></div>
+</div>
+
+<section class="screen on" id="s-project">
+  <div class="panel"><h2>Your project</h2>
+    <div class="f"><label for="pName">Project name</label><input id="pName" type="text" maxlength="60" placeholder="e.g. Main bedroom and en-suite"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="f"><label for="loc">Where is the job?</label><select id="loc"></select><div class="hint">Areas outside the Helderberg and Cape Town are rough.</div></div>
+      <div class="f"><span class="cap">Finish level</span><div class="seg" id="finish"><button type="button" data-v="Basic" aria-pressed="false">Basic</button><button type="button" data-v="Standard" aria-pressed="true">Standard</button><button type="button" data-v="High-end" aria-pressed="false">High-end</button></div><div class="hint" id="finHint"></div></div>
+    </div>
+  </div>
+  <div class="panel"><h2>Size of the job</h2>
+    <div class="grid">
+      <div class="f"><label for="rooms">New rooms (m²)</label><input id="rooms" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Bedrooms, lounge, study. Not bathrooms or kitchen.</div></div>
+      <div class="f"><label for="kitM2">New kitchen (m²)</label><input id="kitM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">0 if none.</div></div>
+      <div class="f"><label for="baths">New bathrooms</label><input id="baths" type="number" inputmode="numeric" min="0" step="1"></div>
+      <div class="f"><label for="bathM2">Total bathroom area (m²)</label><input id="bathM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">An en-suite is usually 4 to 6 m².</div></div>
+      <div class="f"><label for="rBath">Existing bathrooms to renovate</label><input id="rBath" type="number" inputmode="numeric" min="0" step="1"></div>
+      <div class="f"><label for="rKit">Existing kitchens to renovate</label><input id="rKit" type="number" inputmode="numeric" min="0" step="1"></div>
+      <div class="f"><label for="roof">Re-roof area (m²)</label><input id="roof" type="number" inputmode="decimal" min="0" step="any"><div class="hint">0 if none.</div></div>
+    </div>
+  </div>
+  <div class="panel"><h2>Costs on top of building</h2>
+    <div class="grid">
+      <div class="f"><label for="plans">Plans and approvals (R)</label><input id="plans" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Placeholder average. Ask your draughtsman.</div></div>
+      <div class="f"><label for="fees">Professional fees (%)</label><input id="fees" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Architect or engineer managing the job: usually 8 to 15%. 0 if none.</div></div>
+      <div class="f"><label for="cont">Contingency (%)</label><input id="cont" type="number" inputmode="decimal" min="0" step="any"><div class="hint">15 to 20% is common.</div></div>
+      <div class="f"><label for="vat">Add VAT on top?</label><select id="vat"><option>No</option><option>Yes</option></select><div class="hint">Choose Yes only if your builder quotes excluding VAT.</div></div>
+    </div>
+  </div>
+  <div class="bar"><button class="pri" type="button" data-go="estimate">See the estimate</button></div>
+</section>
+
+<section class="screen" id="s-estimate">
+  <div class="panel"><h2>Line-by-line estimate</h2><div id="estTable"></div>
+    <p class="note" id="estNote"></p>
+    <div class="bar"><button class="pri" type="button" id="printBtn">Print or save as PDF</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-bond">
+  <div class="panel"><h2>Bond repayment illustration</h2>
+    <div class="grid">
+      <div class="f"><label for="contrib">Your own contribution (%)</label><input id="contrib" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+      <div class="f"><label for="term">Repayment term (years)</label><input id="term" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
+      <div class="f"><label for="prime">Prime lending rate (%)</label><input id="prime" type="number" inputmode="decimal" min="0" step="any"><div class="hint">10.75% after the SARB meeting of 19 Nov 2026 (repo 7.25%). Update when rates change.</div></div>
+      <div class="f"><label for="relp">Your rate vs prime (+ or -, %)</label><input id="relp" type="number" inputmode="decimal" step="any"><div class="hint">e.g. -0.5 for prime minus 0.5%. Ask your bank.</div></div>
+    </div>
+  </div>
+  <div class="panel" id="bondOut"></div>
+</section>
+
+<section class="screen" id="s-stages">
+  <div class="panel"><h2>Stage payment schedule</h2><p class="note" style="margin:0 0 10px">Typical building stages. Agree the real schedule in writing with your builder before work starts.</p><div id="stageTable"></div></div>
+</section>
+
+<section class="screen" id="s-quotes">
+  <div class="panel"><h2>Compare builders' quotes</h2>
+    <p class="note" style="margin:0 0 6px">For each builder pick Yes, No or Unsure. The cheapest quote often leaves things out.</p>
+    <div id="quoteList"></div>
+    <div class="three" style="margin-top:14px"><div><span class="cap">Builder A total (R)</span><input id="qa" type="number" inputmode="decimal" min="0" step="any"></div><div><span class="cap">Builder B total (R)</span><input id="qb" type="number" inputmode="decimal" min="0" step="any"></div><div><span class="cap">Builder C total (R)</span><input id="qc" type="number" inputmode="decimal" min="0" step="any"></div></div>
+    <div id="quoteOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="screen" id="s-extras">
+  <div class="panel"><h2>What the estimate leaves out</h2>
+    <p class="note" style="margin:0 0 6px">These costs are not in the estimate. For each one that applies to your job choose Yes and type your own allowance in rand.</p>
+    <div id="extraList"></div><div id="extraOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="screen" id="s-rates">
+  <div class="panel"><h2>Rates</h2><p class="note" style="margin:0 0 10px">Average South African market rates. Change them if you have better local prices. Every screen updates. These apply to all your projects.</p><div id="rateTable"></div>
+    <div class="bar"><button type="button" id="rateReset">Reset rates to default</button></div>
+    <p class="note" id="rateSrc"></p>
+  </div>
+</section>
+
+<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates include VAT unless you switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Prices as of December 2026.</p>
+
+<div class="print" id="printView"></div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-go="project" aria-selected="true"><span>&#9998;</span>Project</button>
+  <button role="tab" data-go="estimate" aria-selected="false"><span>&#9638;</span>Estimate</button>
+  <button role="tab" data-go="bond" aria-selected="false"><span>&#9783;</span>Bond</button>
+  <button role="tab" data-go="stages" aria-selected="false"><span>&#9776;</span>Stages</button>
+  <button role="tab" data-go="quotes" aria-selected="false"><span>&#10003;</span>Quotes</button>
+  <button role="tab" data-go="extras" aria-selected="false"><span>&#43;</span>Extras</button>
+  <button role="tab" data-go="rates" aria-selected="false"><span>&#9881;</span>Rates</button>
+</nav>
+
+<script>
+var DEF_RATES={
+ m2:{"Basic":9000,"Standard":12500,"High-end":20000},
+ bath:{"Basic":25000,"Standard":45000,"High-end":85000},
+ kit:{"Basic":60000,"Standard":110000,"High-end":220000},
+ roof:{"Basic":650,"Standard":900,"High-end":1400},
+ renoShare:0.8,vat:0.15,
+ areas:[["Helderberg / Cape Town",1],["Other Western Cape (rough)",0.9],["KwaZulu-Natal (rough)",0.98],["Gauteng (rough)",0.88],["Free State (rough)",0.75],["Eastern Cape (rough)",0.72],["Northern Cape (rough)",0.69],["Mpumalanga (rough)",0.61],["Limpopo (rough)",0.56],["North West (rough)",0.54]],
+ elements:[["Foundations and floor slab",0.10],["Brickwork and walls",0.14],["Roof structure and covering",0.14],["Ceiling and insulation",0.04],["Structural extras (lintels, steel, damp-proofing)",0.03],["Plaster and paint",0.12],["Flooring",0.14],["Windows and doors",0.12],["Electrical (DB, plugs, lights)",0.10],["Skirtings, cornices and sundries",0.07]]
+};
+var STAGES=[["Deposit and site setup",0.10,"Contract signed, site established"],["Foundations and floor slab",0.15,"Slab poured and inspected"],["Walls up to wall-plate",0.20,"Brickwork complete to roof level"],["Roof structure and covering",0.20,"Roof on and watertight"],["First fix (plumbing, electrical, plaster)",0.10,"Services in and plastering done"],["Finishes (tiles, paint, fittings)",0.15,"Finishes complete"],["Completion and handover",0.10,"Snag list cleared, certificates handed over"]];
+var QUOTE_Q=[["Waterproofing and damp-proofing","Leaks and damp are costly to fix later."],["Rubble and waste removal","Often left out and charged extra."],["Engineer's design and certification","Needed for foundations, steel and roof."],["Electrical certificate of compliance (CoC)","Legally required, and needed to sell the house."],["Plumbing compliance certificate","Required by many municipalities."],["Building plans and municipal approval","Building without approval can lead to fines or demolition orders."],["Geyser, DB board and plug points","Check what the electrical allowance covers."],["Tiles and fittings supplied (not just laid)","Check who supplies and the allowance per m²."],["Painting (number of coats)","Check coats and brand."],["Site insurance and public liability","Protects you if something goes wrong on site."],["VAT included","Compare quotes on the same basis."],["Start date, completion date and penalty clause","Protects you against delays."],["Retention until snag list cleared","Keeps some leverage after practical completion."],["Workmanship guarantee in writing","Needed if something fails after handover."]];
+var EXTRA_Q=[["Demolition and strip-out of the existing structure","Removing old walls, roofs or bathrooms before new work starts."],["Rock, poor soil or special foundations","The engineer may specify deeper or piled foundations once the ground is opened up."],["Retaining walls, drainage and stormwater","Sloping sites and wet ground often need extra work."],["Asbestos testing and removal","Older roofs and ceilings may contain asbestos, which needs a specialist."],["Water, sewer and electricity connections or upgrades","Municipal fees, a bigger DB board or a larger supply."],["Geyser, solar or heat pump upgrade","A bigger house or extra bathrooms may need more hot water."],["Built-in cupboards, wardrobes and shelving","Usually priced separately from the building work."],["Appliances, light fittings, curtains and blinds","Allowances in quotes are often low."],["Air-conditioning, fireplace or heating","Not part of a standard build rate."],["Security: alarm, electric fence, CCTV","Often added after the build."],["Paving, driveway, boundary wall and garden","Outside work is normally extra."],["Garage, carport, pool or granny flat","Only included if you counted the floor area in new rooms."],["Price increases during the build","Material and labour prices can rise between estimate and completion."],["Temporary accommodation or storage","If you cannot live in the house while work is done."],["Interest on the bond during construction","The bank pays out in stages and charges interest on what has been paid out."],["Bond registration, valuation and legal fees","Charged by the bank and attorneys if you finance the project."],["Insurance for the works and higher home cover","Check the builder's cover and tell your home insurer."],["Higher municipal rates after the improvement","A more valuable property can mean higher rates and taxes."]];
+var FIN_HINT={"Basic":"Standard tiles and fittings.","Standard":"Good-quality tiles and fittings.","High-end":"Premium materials throughout."};
+var KEY="jon.planner.v1",RKEY="jon.planner.rates.v1";
+var store={projects:[],cur:0,rates:null};
+var mem=null;
+function lsGet(k){try{return window.localStorage.getItem(k)}catch(e){return mem&&mem[k]||null}}
+function lsSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){mem=mem||{};mem[k]=v}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function newProject(name){return {name:name||"My project",loc:"Helderberg / Cape Town",finish:"Standard",rooms:10,kitM2:0,baths:1,bathM2:5,rBath:0,rKit:0,roof:0,plans:10000,fees:0,cont:15,vat:"No",contrib:0,term:20,prime:10.75,relp:0,stages:STAGES.map(function(s){return s[1]*100}),qAns:[],qTot:["","",""],xAns:[],xAmt:[]}}
+function load(){
+ var r=lsGet(RKEY);store.rates=r?mergeRates(JSON.parse(r)):clone(DEF_RATES);
+ var p=lsGet(KEY);
+ if(p){try{var d=JSON.parse(p);store.projects=d.projects||[];store.cur=d.cur||0}catch(e){}}
+ if(!store.projects.length){store.projects=[newProject("My project")];store.cur=0}
+ if(store.cur>=store.projects.length)store.cur=0
+}
+function mergeRates(r){var d=clone(DEF_RATES);for(var k in r){d[k]=r[k]}return d}
+function save(){lsSet(KEY,JSON.stringify({projects:store.projects,cur:store.cur}))}
+function saveRates(){lsSet(RKEY,JSON.stringify(store.rates))}
+function P(){return store.projects[store.cur]}
+function $(id){return document.getElementById(id)}
+function R(n){return "R"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function Rk(n){return R(Math.round(n/1000)*1000)}
+function pct(x){return (Math.round(x*1000)/10).toFixed(1)+"%"}
+function num(v){var x=parseFloat(v);return isNaN(x)||x<0?0:x}
+function factor(p){var a=store.rates.areas;for(var i=0;i<a.length;i++){if(a[i][0]===p.loc)return a[i][1]}return 1}
+function calc(p){
+ var rt=store.rates,f=factor(p),fin=p.finish;
+ var area=num(p.rooms)+num(p.kitM2)+(num(p.baths)>0?num(p.bathM2):0);
+ var m2=rt.m2[fin];
+ var els=rt.elements.map(function(e){return {name:e[0],basis:area.toFixed(1)+" m² x "+R(m2*f*e[1])+" per m²",amt:area*m2*f*e[1]}});
+ var newBuild=els.reduce(function(s,e){return s+e.amt},0);
+ var bathFit=num(p.baths)*rt.bath[fin]*f;
+ var kitFit=num(p.kitM2)>0?rt.kit[fin]*f:0;
+ var renoBathRate=Math.round(rt.bath[fin]*rt.renoShare),renoKitRate=Math.round(rt.kit[fin]*rt.renoShare);
+ var renoBath=num(p.rBath)*renoBathRate*f,renoKit=num(p.rKit)*renoKitRate*f;
+ var roof=num(p.roof)*rt.roof[fin]*f;
+ var fit=bathFit+kitFit+renoBath+renoKit+roof;
+ var bld=newBuild+fit;
+ var cont=bld*num(p.cont)/100,fees=bld*num(p.fees)/100,plans=num(p.plans);
+ var vat=p.vat==="Yes"?(bld+cont+fees)*rt.vat:0;
+ var total=bld+cont+plans+fees+vat;
+ return {area:area,els:els,newBuild:newBuild,bathFit:bathFit,kitFit:kitFit,renoBath:renoBath,renoKit:renoKit,roof:roof,fit:fit,bld:bld,cont:cont,fees:fees,plans:plans,vat:vat,total:total,low:Math.round(total*0.9/1000)*1000,high:Math.round(total*1.25/1000)*1000,perM2:area>0?(newBuild+bathFit+kitFit)/area:null,f:f,renoBathRate:renoBathRate,renoKitRate:renoKitRate,m2:m2}
+}
+function pmt(pv,ann,yrs){var n=yrs*12,i=ann/100/12;if(pv<=0)return 0;if(i===0)return pv/n;return pv*i/(1-Math.pow(1+i,-n))}
+function bond(p,c){
+ var fin=c.total*(1-Math.min(100,num(p.contrib))/100);
+ var rate=num(p.prime)+(parseFloat(p.relp)||0);
+ var yrs=Math.max(1,num(p.term)||20);
+ var pay=pmt(fin,rate,yrs);
+ var sc=[["Rates stay the same",0],["One 25 basis point hike",0.25],["Rates up 1%",1],["Rates up 2%",2],["Rates down 1%",-1]].map(function(s){var r=rate+s[1],m=pmt(fin,r,yrs);return {name:s[0],rate:r,pay:m,diff:m-pay}});
+ return {fin:fin,rate:rate,yrs:yrs,pay:pay,paid:pay*yrs*12,int:pay*yrs*12-fin,sc:sc}
+}
+function row(a,b,c,cls){return "<tr"+(cls?" class=\""+cls+"\"":"")+"><td>"+a+(b?"<span class=\"b\">"+b+"</span>":"")+"</td><td class=\"n\">"+c+"</td></tr>"}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function renderAll(){
+ var p=P(),c=calc(p),b=bond(p,c);
+ $("heroName").textContent=p.name||"Estimated total";
+ $("heroBig").textContent=R(c.total);
+ $("heroRange").innerHTML=R(c.low)+" to "+R(c.high)+" <span>likely range</span>";
+ $("heroSub").textContent=c.area.toFixed(1)+" m² of new building, "+p.loc+", "+p.finish+" finish";
+ var h="<table><thead><tr><th>Item</th><th class=\"n\">Amount</th></tr></thead><tbody>";
+ h+=row("<b>NEW BUILDING WORK</b>","","","sub");
+ c.els.forEach(function(e){h+=row(e.name,e.basis,R(e.amt))});
+ h+=row("Subtotal: new building work","",R(c.newBuild),"sub");
+ h+=row("<b>FIT-OUTS AND RENOVATIONS</b>","","","sub");
+ h+=row("New bathroom fit-out",num(p.baths)+" x "+R(store.rates.bath[p.finish]*c.f),R(c.bathFit));
+ h+=row("New kitchen fit-out",num(p.kitM2)>0?"1 kitchen":"No new kitchen",R(c.kitFit));
+ h+=row("Existing bathroom renovation",num(p.rBath)+" x "+R(c.renoBathRate*c.f),R(c.renoBath));
+ h+=row("Existing kitchen renovation",num(p.rKit)+" x "+R(c.renoKitRate*c.f),R(c.renoKit));
+ h+=row("Re-roof",num(p.roof)+" m² x "+R(store.rates.roof[p.finish]*c.f)+" per m²",R(c.roof));
+ h+=row("Subtotal: fit-outs and renovations","",R(c.fit),"sub");
+ h+=row("BUILDING COST (A)","New building work plus fit-outs",R(c.bld),"sub");
+ h+=row("Contingency allowance",num(p.cont)+"% of building cost",R(c.cont));
+ h+=row("Plans and municipal approvals","From your project",R(c.plans));
+ h+=row("Professional fees",num(p.fees)+"% of building cost",R(c.fees));
+ h+=row("VAT (only if switched on)","Prices assumed to include VAT",R(c.vat));
+ h+=row("ESTIMATED TOTAL","Most likely figure",R(c.total),"tot");
+ h+=row("Low end of range (-10%)","",R(c.low));
+ h+=row("High end of range (+25%)","",R(c.high));
+ h+=row("Building cost per m² of new building","Before contingency, fees and approvals",c.perM2===null?"-":R(c.perM2));
+ h+="</tbody></table>";
+ $("estTable").innerHTML=h;
+ $("estNote").textContent="This is an estimate, not a quote. The range runs from 10% below to 25% above the most likely figure because building costs vary widely and often rise. Get written quotes before committing.";
+ var bo="<h2>Monthly repayment</h2>";
+ bo+="<div class=\"stat\"><span>Estimated project total</span><b>"+R(c.total)+"</b></div>";
+ bo+="<div class=\"stat\"><span>Amount financed</span><b>"+R(b.fin)+"</b></div>";
+ bo+="<div class=\"stat\"><span>Interest rate used</span><b>"+b.rate.toFixed(2)+"%</b></div>";
+ bo+="<div class=\"stat\"><span>Monthly repayment</span><b style=\"color:var(--accent);font-size:1.15rem\">"+R(b.pay)+"</b></div>";
+ bo+="<div class=\"stat\"><span>Total repaid over "+b.yrs+" years</span><b>"+R(b.paid)+"</b></div>";
+ bo+="<div class=\"stat\"><span>Total interest paid</span><b>"+R(b.int)+"</b></div>";
+ bo+="<h2 style=\"margin-top:18px\">What if rates move?</h2><table><thead><tr><th>Scenario</th><th class=\"n\">Monthly</th><th class=\"n\">Change</th></tr></thead><tbody>";
+ b.sc.forEach(function(s){bo+="<tr><td>"+s.name+"<span class=\"b\">"+s.rate.toFixed(2)+"%</span></td><td class=\"n\">"+R(s.pay)+"</td><td class=\"n\">"+(Math.abs(s.diff)<0.5?"-":(s.diff>0?"+":"-")+R(Math.abs(s.diff)))+"</td></tr>"});
+ bo+="</tbody></table><p class=\"note\">Illustration only. Not a loan offer or financial advice. Banks may lend differently for renovations and extensions. Fees, insurance and initiation costs are not included.</p>";
+ $("bondOut").innerHTML=bo;
+ var sum=p.stages.reduce(function(s,x){return s+num(x)},0),sh="<table><thead><tr><th>Stage</th><th class=\"n\">%</th><th class=\"n\">Amount</th></tr></thead><tbody>";
+ STAGES.forEach(function(s,i){sh+="<tr><td>"+s[0]+"<span class=\"b\">Paid when: "+s[2]+"</span></td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-stage=\""+i+"\" value=\""+(+num(p.stages[i]).toFixed(2))+"\" style=\"width:76px;text-align:right\"></td><td class=\"n\">"+R(c.bld*num(p.stages[i])/100)+"</td></tr>"});
+ sh+="<tr class=\"sub\"><td>Total</td><td class=\"n\"><span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span></td><td class=\"n\">"+R(c.bld*sum/100)+"</td></tr></tbody></table>";
+ sh+=Math.abs(sum-100)<0.01?"":"<p class=\"note\" style=\"color:var(--bad)\">Check: stages must add up to 100%.</p>";
+ sh+="<h2 style=\"margin-top:18px\">Paid separately from the builder</h2><div class=\"stat\"><span>Plans and approvals</span><b>"+R(c.plans)+"</b></div><div class=\"stat\"><span>Professional fees</span><b>"+R(c.fees)+"</b></div><div class=\"stat\"><span>Contingency (keep in reserve)</span><b>"+R(c.cont)+"</b></div><p class=\"note\">Only spend the contingency if something unexpected comes up. Hold back some of the final payment until the snag list is cleared and compliance certificates are handed over.</p>";
+ var keep=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-stage");
+ if(keep===null||keep===undefined)$("stageTable").innerHTML=sh;else{updateStageTotals(c,sum)}
+ renderQuoteOut(c);renderExtraOut(c);
+}
+function updateStageTotals(c,sum){
+ var rows=document.querySelectorAll("#stageTable tbody tr");
+ for(var i=0;i<STAGES.length;i++){rows[i].children[2].textContent=R(c.bld*num(P().stages[i])/100)}
+ var t=rows[STAGES.length];t.children[1].innerHTML="<span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span>";t.children[2].textContent=R(c.bld*sum/100)
+}
+function renderQuotes(){
+ var p=P();
+ var out="";
+ QUOTE_Q.forEach(function(q,i){
+  var a=p.qAns[i]||[];
+  out+="<div style=\"padding:10px 0;border-bottom:1px solid var(--line)\"><div>"+esc(q[0])+"</div><div class=\"note\">"+esc(q[1])+"</div><div class=\"three\" style=\"margin-top:6px\">";
+  ["A","B","C"].forEach(function(l,j){
+   var v=a[j]||"";
+   out+="<div><span class=\"cap\">Builder "+l+"</span><select data-q=\""+i+"\" data-j=\""+j+"\"><option value=\"\"></option><option"+(v==="Yes"?" selected":"")+">Yes</option><option"+(v==="No"?" selected":"")+">No</option><option"+(v==="Unsure"?" selected":"")+">Unsure</option></select></div>"
+  });
+  out+="</div></div>"
+ });
+ $("quoteList").innerHTML=out;
+ $("qa").value=p.qTot[0];$("qb").value=p.qTot[1];$("qc").value=p.qTot[2]
+}
+function renderQuoteOut(c){
+ var p=P(),yes=[0,0,0];
+ for(var i=0;i<QUOTE_Q.length;i++){var a=p.qAns[i]||[];for(var j=0;j<3;j++){if(a[j]==="Yes")yes[j]++}}
+ var h="<table><thead><tr><th></th><th class=\"n\">A</th><th class=\"n\">B</th><th class=\"n\">C</th></tr></thead><tbody><tr><td>Number of Yes answers (of "+QUOTE_Q.length+")</td>"+yes.map(function(y){return "<td class=\"n\"><b>"+y+"</b></td>"}).join("")+"</tr><tr><td>Difference from your estimate</td>"+[0,1,2].map(function(j){var v=p.qTot[j];if(v===""||v===null||v===undefined)return "<td class=\"n\">-</td>";var d=num(v)-c.total;return "<td class=\"n\">"+(d>=0?"+":"-")+R(Math.abs(d))+"</td>"}).join("")+"</tr></tbody></table><p class=\"note\">A quote far below the estimate with fewer Yes answers usually means items are missing, not a bargain.</p>";
+ $("quoteOut").innerHTML=h
+}
+function renderExtras(){
+ var p=P(),h="";
+ EXTRA_Q.forEach(function(q,i){
+  var v=p.xAns[i]||"",m=p.xAmt[i];
+  h+="<div class=\"chk\"><div>"+esc(q[0])+"</div><div style=\"display:flex;gap:6px\"><select data-x=\""+i+"\" aria-label=\"Applies to me\"><option value=\"\"></option><option"+(v==="Yes"?" selected":"")+">Yes</option><option"+(v==="No"?" selected":"")+">No</option><option"+(v==="Unsure"?" selected":"")+">Unsure</option></select><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" placeholder=\"R\" data-xa=\""+i+"\" value=\""+(m===undefined||m===null?"":m)+"\" aria-label=\"Allowance in rand\"></div><div class=\"w\">"+esc(q[1])+"</div></div>"
+ });
+ $("extraList").innerHTML=h
+}
+function extrasTotal(p){var t=0;for(var i=0;i<EXTRA_Q.length;i++){var v=p.xAns[i];if(v==="Yes"||v==="Unsure")t+=num(p.xAmt[i])}return t}
+function renderExtraOut(c){
+ var p=P(),x=extrasTotal(p);
+ $("extraOut").innerHTML="<div class=\"stat\"><span>Extra costs you added (Yes or Unsure)</span><b>"+R(x)+"</b></div><div class=\"stat\"><span>Estimated total</span><b>"+R(c.total)+"</b></div><div class=\"stat\"><span>Estimate PLUS your extras</span><b style=\"color:var(--accent)\">"+R(c.total+x)+"</b></div><p class=\"note\">Allowances you type here are your own. They are not included in the estimate, bond or stage payments.</p>"
+}
+function renderRates(){
+ var rt=store.rates,h="<table><thead><tr><th>Item</th><th class=\"n\">Basic</th><th class=\"n\">Standard</th><th class=\"n\">High-end</th></tr></thead><tbody>";
+ function line(label,key){h+="<tr><td>"+label+"</td>"+["Basic","Standard","High-end"].map(function(f){return "<td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-rate=\""+key+"\" data-f=\""+f+"\" value=\""+rt[key][f]+"\" style=\"width:84px;text-align:right\"></td>"}).join("")+"</tr>"}
+ line("Build cost per m² (new rooms)","m2");line("New bathroom fit-out (each)","bath");line("Kitchen fit-out (each)","kit");line("Re-roof (per m² of roof)","roof");
+ h+="</tbody></table><div class=\"grid\" style=\"margin-top:14px\"><div class=\"f\"><label for=\"rShare\">Renovation share of new fit-out cost (%)</label><input id=\"rShare\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" value=\""+(+(rt.renoShare*100).toFixed(2))+"\"><div class=\"hint\">Renovating an existing bathroom or kitchen costs about 80% of fitting a new one.</div></div><div class=\"f\"><label for=\"rVat\">VAT rate (%)</label><input id=\"rVat\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" value=\""+(+(rt.vat*100).toFixed(2))+"\"></div></div>";
+ h+="<h2 style=\"margin:18px 0 8px\">Area factors</h2><table><tbody>"+rt.areas.map(function(a,i){return "<tr><td>"+esc(a[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-area=\""+i+"\" value=\""+a[1]+"\" style=\"width:84px;text-align:right\"></td></tr>"}).join("")+"</tbody></table>";
+ var es=rt.elements.reduce(function(s,e){return s+e[1]},0);
+ h+="<h2 style=\"margin:18px 0 8px\">How the m² rate splits (indicative)</h2><table><tbody>"+rt.elements.map(function(e,i){return "<tr><td>"+esc(e[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-el=\""+i+"\" value=\""+(+(e[1]*100).toFixed(2))+"\" style=\"width:76px;text-align:right\"> %</td></tr>"}).join("")+"<tr class=\"sub\"><td>Total (must be 100%)</td><td class=\"n\"><span class=\"pill "+(Math.abs(es-1)<0.0001?"ok":"bad")+"\">"+(+(es*100).toFixed(2))+"%</span></td></tr></tbody></table>";
+ $("rateTable").innerHTML=h;
+ $("rateSrc").textContent="Sources: ProCompare 2025 (budget R7,000-9,500, standard R10,000-15,000, high-end R16,000-30,000+ per m², Gauteng), Fonster June 2026 (Cape Winelands R8,000-13,000 per m²), ooba Feb 2026 (Western Cape average R17,000 per m²; provincial averages used for area factors). Guides differ widely, which is why the estimate range is wide. Kitchen and re-roof rates are indicative; replace them with your own quotes.";
+}
+function fillForm(){
+ var p=P();
+ var sel=$("projSel");sel.innerHTML=store.projects.map(function(x,i){return "<option value=\""+i+"\""+(i===store.cur?" selected":"")+">"+esc(x.name||"Untitled")+"</option>"}).join("");
+ $("pName").value=p.name;
+ $("loc").innerHTML=store.rates.areas.map(function(a){return "<option"+(a[0]===p.loc?" selected":"")+">"+esc(a[0])+"</option>"}).join("");
+ ["rooms","kitM2","baths","bathM2","rBath","rKit","roof","plans","fees","cont","contrib","term","prime","relp"].forEach(function(k){$(k).value=p[k]});
+ $("vat").value=p.vat;
+ Array.prototype.forEach.call(document.querySelectorAll("#finish button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===p.finish?"true":"false")});
+ $("finHint").textContent=FIN_HINT[p.finish]+" "+R(store.rates.m2[p.finish])+" per m².";
+ renderQuotes();renderExtras();renderRates();renderAll()
+}
+function setP(k,v){P()[k]=v;save()}
+["rooms","kitM2","baths","bathM2","rBath","rKit","roof","plans","fees","cont","contrib","term","prime","relp"].forEach(function(k){
+ $(k).addEventListener("input",function(){setP(k,this.value===""?0:this.value);renderAll()})
+});
+$("vat").addEventListener("change",function(){setP("vat",this.value);renderAll()});
+$("loc").addEventListener("change",function(){setP("loc",this.value);renderAll()});
+$("pName").addEventListener("input",function(){setP("name",this.value);var o=$("projSel").options[store.cur];if(o)o.textContent=this.value||"Untitled";$("heroName").textContent=this.value||"Estimated total"});
+$("finish").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;setP("finish",b.getAttribute("data-v"));fillForm()});
+$("projSel").addEventListener("change",function(){store.cur=parseInt(this.value,10);save();fillForm()});
+$("newBtn").addEventListener("click",function(){store.projects.push(newProject("Project "+(store.projects.length+1)));store.cur=store.projects.length-1;save();fillForm();show("project")});
+$("dupBtn").addEventListener("click",function(){var c=clone(P());c.name=(c.name||"Project")+" copy";store.projects.push(c);store.cur=store.projects.length-1;save();fillForm()});
+$("delBtn").addEventListener("click",function(){
+ if(this.getAttribute("data-arm")!=="1"){this.setAttribute("data-arm","1");this.textContent="Sure?";var t=this;setTimeout(function(){t.setAttribute("data-arm","0");t.textContent="Delete"},3000);return}
+ this.setAttribute("data-arm","0");this.textContent="Delete";
+ store.projects.splice(store.cur,1);if(!store.projects.length)store.projects.push(newProject("My project"));store.cur=0;save();fillForm()
+});
+document.addEventListener("input",function(e){
+ var t=e.target;
+ if(t.hasAttribute("data-stage")){P().stages[parseInt(t.getAttribute("data-stage"),10)]=t.value===""?0:t.value;save();renderAll()}
+ else if(t.hasAttribute("data-xa")){P().xAmt[parseInt(t.getAttribute("data-xa"),10)]=t.value;save();renderAll()}
+ else if(t.id==="qa"||t.id==="qb"||t.id==="qc"){P().qTot[{qa:0,qb:1,qc:2}[t.id]]=t.value;save();renderAll()}
+ else if(t.hasAttribute("data-rate")){store.rates[t.getAttribute("data-rate")][t.getAttribute("data-f")]=num(t.value);saveRates();$("finHint").textContent=FIN_HINT[P().finish]+" "+R(store.rates.m2[P().finish])+" per m².";renderAll()}
+ else if(t.hasAttribute("data-area")){var i=parseInt(t.getAttribute("data-area"),10);store.rates.areas[i][1]=num(t.value);saveRates();renderAll()}
+ else if(t.hasAttribute("data-el")){var j=parseInt(t.getAttribute("data-el"),10);store.rates.elements[j][1]=num(t.value)/100;saveRates();renderAll()}
+ else if(t.id==="rShare"){store.rates.renoShare=num(t.value)/100;saveRates();renderAll()}
+ else if(t.id==="rVat"){store.rates.vat=num(t.value)/100;saveRates();renderAll()}
+});
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(t.hasAttribute("data-q")){var i=parseInt(t.getAttribute("data-q"),10),j=parseInt(t.getAttribute("data-j"),10);var a=P().qAns[i]||[];a[j]=t.value;P().qAns[i]=a;save();renderAll()}
+ else if(t.hasAttribute("data-x")){P().xAns[parseInt(t.getAttribute("data-x"),10)]=t.value;save();renderAll()}
+ else if(t.hasAttribute("data-rate")||t.hasAttribute("data-el")){renderRates()}
+});
+$("rateReset").addEventListener("click",function(){store.rates=clone(DEF_RATES);saveRates();fillForm()});
+$("printBtn").addEventListener("click",function(){buildPrint();try{window.print()}catch(e){}});
+function buildPrint(){
+ var p=P(),c=calc(p),b=bond(p,c);
+ var h="<h1>Cost estimate: "+esc(p.name||"My project")+"</h1><p>"+esc(p.loc)+" | "+esc(p.finish)+" finish | "+c.area.toFixed(1)+" m² of new building</p>"+$("estTable").innerHTML;
+ h+="<p><b>Monthly bond repayment (illustration):</b> "+R(b.pay)+" at "+b.rate.toFixed(2)+"% over "+b.yrs+" years, financing "+R(b.fin)+".</p><p style=\"font-size:9pt\">"+esc($("fine").textContent)+"</p><p style=\"font-size:9pt\">JON Developments | jondevelopments.com</p>";
+ $("printView").innerHTML=h
+}
+function show(id){
+ Array.prototype.forEach.call(document.querySelectorAll(".screen"),function(s){s.classList.toggle("on",s.id==="s-"+id)});
+ Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-go")===id?"true":"false")});
+ try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.getAttribute("data-go"))});
+load();fillForm();
+</script>
+</body></html>
