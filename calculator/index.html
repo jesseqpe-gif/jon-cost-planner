@@ -1,0 +1,383 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Renovation Cost Calculator - JON Developments</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Concept: a build-site planning sheet in JON Developments green. Brand wordmark up top, then a live estimate that responds to room sizes, room counts, finish level, area and optional extras. */
+  :root {
+    --bg: #030a06;
+    --bg2: #07140d;
+    --surface: #0a1b12;
+    --surface2: #10281a;
+    --fg: #f1f5ef;
+    --muted: #9db5a4;
+    --line: #1c3d2c;
+    --accent: #6fcf7a;
+    --accent-fg: #07170d;
+    --c-structure: #6fcf7a;
+    --c-bedroom: #e3d36b;
+    --c-bathroom: #4fb3a9;
+    --c-extras: #c58be0;
+    --c-plans: #a9bdb0;
+    --good: #6fcf7a;
+    --warn: #f2a65a;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f2f6f1; --bg2: #e1ebdf; --surface: #ffffff; --surface2: #ecf3ea; --fg: #10241a; --muted: #4f6a58; --line: #c8d9c9;
+      --accent: #2f7a3e; --accent-fg: #ffffff; --c-structure: #2f7a3e; --c-bedroom: #b8a21c; --c-bathroom: #1f8a80; --c-extras: #8e4fb0; --c-plans: #7d9185; --good: #2f7a3e; --warn: #c06a14;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f2f6f1; --bg2: #e1ebdf; --surface: #ffffff; --surface2: #ecf3ea; --fg: #10241a; --muted: #4f6a58; --line: #c8d9c9;
+    --accent: #2f7a3e; --accent-fg: #ffffff; --c-structure: #2f7a3e; --c-bedroom: #b8a21c; --c-bathroom: #1f8a80; --c-extras: #8e4fb0; --c-plans: #7d9185; --good: #2f7a3e; --warn: #c06a14;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+  .band { background: linear-gradient(180deg, var(--bg2), var(--bg)); padding-block: 28px 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px 110px; }
+  .inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .brand { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .brand .mark { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--accent); }
+  .brand .name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 4.2vw, 1.35rem); letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.15; }
+  .brand .name small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--muted); margin-top: 4px; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1.06; margin: 6px 0 10px; text-wrap: balance; }
+  .lede { color: var(--muted); margin: 0; max-width: 54ch; }
+  .hero-number { margin-top: 18px; }
+  .hero-number .label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .hero-number .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 11vw, 4.6rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); margin-top: 4px; }
+  .hero-number .range { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  .hero-number .range span { color: var(--muted); font-weight: 400; }
+  .hero-number .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .panel h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 14px; }
+  .step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: 0.8rem; font-weight: 700; margin-right: 8px; vertical-align: 1px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card { text-align: left; font: inherit; color: var(--fg); background: var(--surface2); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; min-width: 0; }
+  .card:hover { border-color: var(--line); }
+  .card[aria-pressed="true"] { border-color: var(--accent); background: var(--bg2); }
+  .card .n { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: block; }
+  .card .p { color: var(--accent); font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; display: block; margin-top: 2px; }
+  .card .d { color: var(--muted); font-size: 0.84rem; display: block; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  .ctl { min-width: 0; }
+  .ctl .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  label.cap, .cap { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .val { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .stepper { display: inline-flex; align-items: center; gap: 12px; background: var(--surface2); border-radius: 10px; padding: 4px; }
+  .stepper button { width: 40px; height: 40px; border-radius: 8px; border: 0; background: var(--bg2); color: var(--fg); font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+  .stepper button:hover { background: var(--line); }
+  .stepper output { min-width: 28px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 8px 0 0; }
+  select { width: 100%; font: inherit; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--fg); }
+  select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: flex; align-items: flex-start; gap: 12px; background: var(--surface2); border: 2px solid transparent; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--bg2); }
+  .opt input { width: 20px; height: 20px; accent-color: var(--accent); margin-top: 2px; flex: none; }
+  .opt .t { font-weight: 600; display: block; }
+  .opt .s { color: var(--muted); font-size: 0.84rem; display: block; }
+  .opt .a { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); white-space: nowrap; padding-left: 8px; }
+  .split { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; }
+  @media (max-width: 560px) { .split { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
+  .ring { position: relative; width: 200px; height: 200px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .seg { transition: stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease; }
+  .ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring .mid .k { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .ring .mid .v { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .li .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .li .name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+  .li .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .li .note { color: var(--muted); font-size: 0.84rem; margin-left: 20px; }
+  .bond .out { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.4rem); font-variant-numeric: tabular-nums; }
+  .bond .out small { font-size: 0.95rem; font-weight: 500; color: var(--muted); font-family: var(--font-body); }
+  .bond .delta { font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .bond .meta { color: var(--muted); font-size: 0.88rem; }
+  .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.78rem; }
+  .cta { background: var(--accent); color: var(--accent-fg); border: 0; }
+  .cta h2 { color: inherit; font-size: 1.3rem; margin-bottom: 8px; }
+  .cta p { margin: 0 0 14px; }
+  .btn { display: inline-block; text-decoration: none; padding: 13px 20px; border-radius: 10px; font-weight: 700; background: var(--bg); color: var(--fg); }
+  .btn:hover { filter: brightness(1.15); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--accent); color: var(--accent-fg); box-shadow: 0 -6px 24px rgba(0,0,0,0.35); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); transform: translateY(110%); transition: transform 0.25s ease; }
+  .bar.show { transform: none; }
+  .bar .in { max-width: 720px; margin: 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bar .lab { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-fg); font-weight: 600; }
+  .bar .num { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--accent-fg); font-variant-numeric: tabular-nums; }
+  .bar .rng { font-size: 0.8rem; font-weight: 600; color: var(--accent-fg); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+  .pill:hover { background: var(--accent); color: var(--accent-fg); }
+  .pillnote { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+  .stars { color: var(--c-bedroom); letter-spacing: 3px; font-size: 1.05rem; margin-bottom: 4px; }
+  .quote { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; }
+  .quote p { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; line-height: 1.35; }
+  .quote .by { display: block; margin-top: 6px; color: var(--muted); font-size: 0.85rem; font-family: var(--font-body); font-weight: 400; }
+  .fine { color: var(--muted); font-size: 0.8rem; }
+  @media (prefers-reduced-motion: reduce) { .ring .seg { transition: none; } }
+</style>
+
+<div class="band">
+  <div class="inner">
+    <div class="brand">
+      <div class="mark">JON</div>
+      <div class="name">Developments<small>Residential property developer</small></div>
+    </div>
+    <header>
+      <h1>What will your new rooms cost?</h1>
+      <p class="lede">Build your own room mix: pick the sizes, how many bedrooms and bathrooms, the finish level, where the job is and any extras. The estimate updates as you go.</p>
+    </header>
+    <div class="hero-number" aria-live="polite">
+      <div class="label">Estimated cost</div>
+      <div class="big" id="big">R0</div>
+      <div class="range" id="range"></div>
+      <div class="sub" id="sub"></div>
+      <a class="pill" href="https://qpejesse.gumroad.com/l/jqvmdq" target="_blank" rel="noopener">App + Excel planner, R129 &rarr;</a>
+      <div class="pillnote">Any size, kitchens, re-roofs and a quote checker</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="inner">
+    <section class="panel">
+      <h2><span class="step">1</span>Choose your finish</h2>
+      <div class="cards" id="cards">
+        <button class="card" type="button" data-f="basic" aria-pressed="false"><span class="n">Basic</span><span class="p">R9 000 per m²</span><span class="d">Standard tiles, basic fittings</span></button>
+        <button class="card" type="button" data-f="standard" aria-pressed="true"><span class="n">Standard</span><span class="p">R12 500 per m²</span><span class="d">Good-quality tiles and fittings</span></button>
+        <button class="card" type="button" data-f="high" aria-pressed="false"><span class="n">High-end</span><span class="p">R20 000 per m²</span><span class="d">Premium materials throughout</span></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">2</span>Build your rooms</h2>
+      <div class="grid2">
+        <div class="ctl">
+          <span class="cap">Bedrooms</span>
+          <div class="stepper"><button type="button" data-step="beds" data-d="-1" aria-label="Fewer bedrooms">&minus;</button><output id="bedsN">1</output><button type="button" data-step="beds" data-d="1" aria-label="More bedrooms">+</button></div>
+        </div>
+        <div class="ctl">
+          <div class="row"><label class="cap" for="bedSize">Size of each bedroom</label><span class="val" id="bedSizeV">10 m²</span></div>
+          <input id="bedSize" type="range" min="8" max="30" step="1" value="10">
+        </div>
+        <div class="ctl">
+          <span class="cap">Bathrooms</span>
+          <div class="stepper"><button type="button" data-step="baths" data-d="-1" aria-label="Fewer bathrooms">&minus;</button><output id="bathsN">1</output><button type="button" data-step="baths" data-d="1" aria-label="More bathrooms">+</button></div>
+        </div>
+        <div class="ctl">
+          <div class="row"><label class="cap" for="bathSize">Size of each bathroom</label><span class="val" id="bathSizeV">5 m²</span></div>
+          <input id="bathSize" type="range" min="3" max="12" step="0.5" value="5">
+        </div>
+      </div>
+      <div class="ctl" style="margin-top:18px">
+        <label class="cap" for="area">Where is the job?</label>
+        <select id="area">
+          <option value="1" selected>Helderberg / Cape Town</option>
+          <option value="0.9">Other Western Cape (rough)</option>
+          <option value="0.98">KwaZulu-Natal (rough)</option>
+          <option value="0.88">Gauteng (rough)</option>
+          <option value="0.75">Free State (rough)</option>
+          <option value="0.72">Eastern Cape (rough)</option>
+          <option value="0.69">Northern Cape (rough)</option>
+          <option value="0.61">Mpumalanga (rough)</option>
+          <option value="0.56">Limpopo (rough)</option>
+          <option value="0.54">North West (rough)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">3</span>Add extras <span style="color:var(--muted);font-weight:400;font-size:0.9rem">(optional)</span></h2>
+      <div class="opts" id="opts">
+        <label class="opt"><input type="checkbox" data-x="cupboards"><span><span class="t">Built-in cupboards</span><span class="s">Per bedroom, mid-range board and doors</span></span><span class="a" data-a="cupboards"></span></label>
+        <label class="opt"><input type="checkbox" data-x="aircon"><span><span class="t">Air-conditioning</span><span class="s">One wall-mounted split unit per bedroom, installed</span></span><span class="a" data-a="aircon"></span></label>
+        <label class="opt"><input type="checkbox" data-x="kitchen"><span><span class="t">Add a kitchen</span><span class="s">Cupboards, counters, sink and basic appliances, by finish level</span></span><span class="a" data-a="kitchen"></span></label>
+        <label class="opt"><input type="checkbox" data-x="plans" checked><span><span class="t">Plans and approvals</span><span class="s">Drawings and municipal submission fees</span></span><span class="a" data-a="plans"></span></label>
+      </div>
+      <p class="fine" style="margin:12px 0 0">Extras are rough allowances based on average prices, not quotes. Contingency of 15% is always included, and prices include VAT.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Where the money goes</h2>
+      <div class="split">
+        <div class="ring">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Cost split ring">
+            <circle cx="100" cy="100" r="72" fill="none" stroke="var(--line)" stroke-width="26"></circle>
+            <g id="segs"></g>
+          </svg>
+          <div class="mid"><div class="k">Most likely</div><div class="v" id="mid"></div></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section class="panel bond">
+      <h2>What would the bond cost per month?</h2>
+      <div class="out" id="pay">R0 <small>per month</small></div>
+      <div class="delta" id="delta"></div>
+      <input id="rate" type="range" min="-1" max="2" step="0.25" value="0" aria-label="Change in interest rate">
+      <div class="ticks"><span>&minus;1%</span><span>Prime today</span><span>+2%</span></div>
+      <p class="meta" id="bondmeta"></p>
+    </section>
+
+    <div style="display:grid;gap:18px">
+      <figure class="quote" style="margin:0">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;A cool product for not a lot of money.&rdquo;<span class="by">James G., Gansbaai, renovating his home</span></p>
+      </figure>
+      <figure class="quote" style="margin:0">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;This will help me make sure contractors don&rsquo;t take me for a ride.&rdquo;<span class="by">Natali M., Strand, renovating her flat</span></p>
+      </figure>
+      <figure class="quote" style="margin:0">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;You can use the calculator to work out costing, and it saves me a lot of money on my planning.&rdquo;<span class="by">Charles, Nigel, planning to build on his land</span></p>
+      </figure>
+    </div>
+
+    <section class="panel cta">
+      <h2>Need the exact number for your project?</h2>
+      <p>The full planner (phone app plus Excel) covers extensions of any size, kitchens, bathroom renovations and re-roofing, with a line-by-line breakdown, a bond estimate, a payment schedule by building stage and a quote checklist.</p>
+      <a class="btn" href="https://qpejesse.gumroad.com/l/jqvmdq" target="_blank" rel="noopener">Get the app + Excel planner, R129</a>
+    </section>
+
+    <p class="fine">From JON Developments. Estimate only, based on average South African market rates as of December 2026. Not a quote, a valuation or financial advice. Areas marked rough use province averages and are less accurate than the Helderberg and Cape Town. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Not included: demolition, special foundations, rock, service connections, price increases during the build and bond fees; the Excel planner has a checklist for these. Prices vary with site conditions, access, specification and the supplier. Bond figures assume the whole estimate is borrowed over 20 years at prime of 10.75% (Reserve Bank decision of 19 November 2026) and are an illustration only.</p>
+  </div>
+</div>
+
+<div class="bar" id="bar" aria-live="polite"><div class="in"><span><span class="lab">Your estimate </span><span class="num" id="barNum"></span></span><span class="rng" id="barRng"></span></div></div>
+
+<script>
+  var RATES = {
+    basic:    { perM2: 9000,  fitout: 25000, cupboards: 9000,  aircon: 11000, kitchen: 60000 },
+    standard: { perM2: 12500, fitout: 45000, cupboards: 15000, aircon: 14000, kitchen: 110000 },
+    high:     { perM2: 20000, fitout: 85000, cupboards: 28000, aircon: 18000, kitchen: 220000 }
+  };
+  var STRUCTURE_SHARE = 0.45, PLANS_APPROVALS = 10000, CONTINGENCY = 0.15, SPREAD_LOW = 0.10, SPREAD_HIGH = 0.25;
+  var PRIME = 10.75, TERM_YEARS = 20;
+  var COLORS = ["var(--c-structure)", "var(--c-bedroom)", "var(--c-bathroom)", "var(--c-extras)", "var(--c-plans)"];
+  var state = { finish: "standard", beds: 1, baths: 1, shown: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return "R" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function k(n) { return money(Math.round(n / 1000) * 1000); }
+  function checked(x) { return document.querySelector('input[data-x="' + x + '"]').checked; }
+
+  function calc() {
+    var factor = parseFloat($("area").value), r = RATES[state.finish];
+    var bedSize = parseFloat($("bedSize").value), bathSize = parseFloat($("bathSize").value);
+    var bedM2 = state.beds * bedSize, bathM2 = state.baths * bathSize, totalM2 = bedM2 + bathM2;
+    var base = r.perM2 * totalM2 * factor;
+    var structure = base * STRUCTURE_SHARE, finishes = base - structure;
+    var bedroom = totalM2 ? finishes * (bedM2 / totalM2) : 0;
+    var bathroom = (totalM2 ? finishes * (bathM2 / totalM2) : 0) + r.fitout * state.baths * factor;
+    var extras = 0, extraNames = [];
+    if (checked("cupboards")) { extras += r.cupboards * state.beds * factor; extraNames.push("cupboards"); }
+    if (checked("aircon")) { extras += r.aircon * state.beds * factor; extraNames.push("air-con"); }
+    if (checked("kitchen")) { extras += r.kitchen * factor; extraNames.push("kitchen"); }
+    var build = structure + bedroom + bathroom + extras;
+    var plans = (checked("plans") ? PLANS_APPROVALS : 0) + build * CONTINGENCY;
+    var rows = [
+      { name: "Structure and roof", amt: structure, note: "Foundations, walls, roof and ceiling" },
+      { name: "Bedroom finishes", amt: bedroom, note: "Plaster, paint, floor, window, door, electrical" },
+      { name: "Bathrooms", amt: bathroom, note: "Plumbing, tiling, fittings, window, extractor" }
+    ];
+    if (extras > 0) rows.push({ name: "Extras", amt: extras, note: extraNames.join(", ") });
+    rows.push({ name: "Plans, approvals, contingency", amt: plans, note: "Municipal fees and an allowance for surprises", idx: 4 });
+    return { total: build + plans, rows: rows, m2: totalM2, factor: factor, r: r };
+  }
+
+  function pmt(principal, annualPct) {
+    var i = annualPct / 100 / 12, n = TERM_YEARS * 12;
+    return principal * i / (1 - Math.pow(1 + i, -n));
+  }
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countTo(el, to) {
+    if (reduce) { el.textContent = k(to); state.shown = to; return; }
+    var from = state.shown, start = null, dur = 500;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = k(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else state.shown = to;
+    }
+    requestAnimationFrame(step);
+  }
+
+  function render() {
+    var d = calc();
+    $("bedsN").textContent = state.beds; $("bathsN").textContent = state.baths;
+    $("bedSizeV").textContent = $("bedSize").value + " m²"; $("bathSizeV").textContent = $("bathSize").value + " m²";
+    ["cupboards", "aircon", "kitchen"].forEach(function (x) {
+      var per = x === "kitchen" ? d.r.kitchen : d.r[x] * state.beds;
+      document.querySelector('[data-a="' + x + '"]').textContent = "+" + k(per * d.factor);
+    });
+    document.querySelector('[data-a="plans"]').textContent = "+" + money(PLANS_APPROVALS);
+
+    countTo($("big"), d.total);
+    $("range").innerHTML = k(d.total * (1 - SPREAD_LOW)) + " to " + k(d.total * (1 + SPREAD_HIGH)) + " <span>likely range</span>";
+    $("sub").textContent = d.m2 + " m² in total, about " + k(d.total / d.m2) + " per m² all in";
+    $("mid").textContent = k(d.total);
+    $("barNum").textContent = k(d.total);
+    $("barRng").textContent = k(d.total * (1 - SPREAD_LOW)) + " to " + k(d.total * (1 + SPREAD_HIGH)) + ", " + d.m2 + " m²";
+
+    var C = 2 * Math.PI * 72, offset = 0, segs = $("segs"), legend = $("legend");
+    segs.innerHTML = ""; legend.innerHTML = "";
+    d.rows.forEach(function (row, i) {
+      var col = COLORS[row.idx !== undefined ? row.idx : i];
+      var share = row.amt / d.total, len = share * C;
+      var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", 100); c.setAttribute("cy", 100); c.setAttribute("r", 72);
+      c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 26);
+      c.setAttribute("stroke-dasharray", Math.max(0, len - 2) + " " + (C - Math.max(0, len - 2)));
+      c.setAttribute("stroke-dashoffset", -offset);
+      c.setAttribute("class", "seg");
+      segs.appendChild(c);
+      offset += len;
+      var li = document.createElement("div"); li.className = "li";
+      li.innerHTML = '<div class="top"><span class="name"><span class="dot"></span><span class="t"></span></span><span class="amt"></span></div><div class="note"></div>';
+      li.querySelector(".dot").style.background = col;
+      li.querySelector(".t").textContent = row.name;
+      li.querySelector(".amt").textContent = k(row.amt) + " (" + Math.round(share * 100) + "%)";
+      li.querySelector(".note").textContent = row.note;
+      legend.appendChild(li);
+    });
+
+    var move = parseFloat($("rate").value);
+    var base = pmt(d.total, PRIME), now = pmt(d.total, PRIME + move), diff = now - base;
+    $("pay").innerHTML = money(now) + " <small>per month</small>";
+    var dl = $("delta");
+    if (Math.abs(diff) < 1) { dl.textContent = "At today's prime"; dl.style.color = "var(--muted)"; }
+    else { dl.textContent = (diff > 0 ? "+" : "−") + money(Math.abs(diff)) + " a month vs today"; dl.style.color = diff > 0 ? "var(--warn)" : "var(--good)"; }
+    $("bondmeta").textContent = "Prime " + (PRIME + move).toFixed(2) + "%, " + TERM_YEARS + " years, borrowing the full " + k(d.total) + ".";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function (b) {
+    b.addEventListener("click", function () {
+      state.finish = b.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll(".card"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step]"), function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-step"), d = parseInt(b.getAttribute("data-d"), 10);
+      var max = key === "beds" ? 5 : 4;
+      state[key] = Math.max(1, Math.min(max, state[key] + d));
+      render();
+    });
+  });
+  ["area", "bedSize", "bathSize", "rate"].forEach(function (id) { $(id).addEventListener("input", render); });
+  Array.prototype.forEach.call(document.querySelectorAll("input[data-x]"), function (i) { i.addEventListener("change", render); });
+  render();
+  try {
+    var hero = document.querySelector(".hero-number"), bar = $("bar");
+    new IntersectionObserver(function (e) { bar.classList.toggle("show", !e[0].isIntersecting); }).observe(hero);
+  } catch (err) { bar.classList.add("show"); }
+</script>
+</body></html>
