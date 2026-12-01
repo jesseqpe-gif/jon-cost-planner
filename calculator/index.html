@@ -161,7 +161,7 @@
       <div class="grid2">
         <div class="ctl">
           <span class="cap">Bedrooms</span>
-          <div class="stepper"><button type="button" data-step="beds" data-d="-1" aria-label="Fewer bedrooms">&minus;</button><output id="bedsN">1</output><button type="button" data-step="beds" data-d="1" aria-label="More bedrooms">+</button></div>
+          <div class="stepper"><button type="button" data-step="beds" data-d="-1" aria-label="Fewer bedrooms">&minus;</button><output id="bedsN">0</output><button type="button" data-step="beds" data-d="1" aria-label="More bedrooms">+</button></div>
         </div>
         <div class="ctl">
           <div class="row"><label class="cap" for="bedSize">Size of each bedroom</label><span class="val" id="bedSizeV">10 m²</span></div>
@@ -169,7 +169,7 @@
         </div>
         <div class="ctl">
           <span class="cap">Bathrooms</span>
-          <div class="stepper"><button type="button" data-step="baths" data-d="-1" aria-label="Fewer bathrooms">&minus;</button><output id="bathsN">1</output><button type="button" data-step="baths" data-d="1" aria-label="More bathrooms">+</button></div>
+          <div class="stepper"><button type="button" data-step="baths" data-d="-1" aria-label="Fewer bathrooms">&minus;</button><output id="bathsN">0</output><button type="button" data-step="baths" data-d="1" aria-label="More bathrooms">+</button></div>
         </div>
         <div class="ctl">
           <div class="row"><label class="cap" for="bathSize">Size of each bathroom</label><span class="val" id="bathSizeV">5 m²</span></div>
@@ -260,7 +260,7 @@
   var STRUCTURE_SHARE = 0.45, PLANS_APPROVALS = 10000, CONTINGENCY = 0.15, SPREAD_LOW = 0.10, SPREAD_HIGH = 0.25;
   var PRIME = 10.75, TERM_YEARS = 20;
   var COLORS = ["var(--c-structure)", "var(--c-bedroom)", "var(--c-bathroom)", "var(--c-extras)", "var(--c-plans)"];
-  var state = { finish: "standard", beds: 1, baths: 1, shown: 0 };
+  var state = { finish: "standard", beds: 0, baths: 0, shown: 0 };
 
   function $(id) { return document.getElementById(id); }
   function money(n) { return "R" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -279,8 +279,9 @@
     if (checked("cupboards")) { extras += r.cupboards * state.beds * factor; extraNames.push("cupboards"); }
     if (checked("aircon")) { extras += r.aircon * state.beds * factor; extraNames.push("air-con"); }
     if (checked("kitchen")) { extras += r.kitchen * factor; extraNames.push("kitchen"); }
+    if (!totalM2) extras = 0;
     var build = structure + bedroom + bathroom + extras;
-    var plans = (checked("plans") ? PLANS_APPROVALS : 0) + build * CONTINGENCY;
+    var plans = totalM2 ? ((checked("plans") ? PLANS_APPROVALS : 0) + build * CONTINGENCY) : 0;
     var rows = [
       { name: "Structure and roof", amt: structure, note: "Foundations, walls, roof and ceiling" },
       { name: "Bedroom finishes", amt: bedroom, note: "Plaster, paint, floor, window, door, electrical" },
@@ -321,7 +322,7 @@
 
     countTo($("big"), d.total);
     $("range").innerHTML = k(d.total * (1 - SPREAD_LOW)) + " to " + k(d.total * (1 + SPREAD_HIGH)) + " <span>likely range</span>";
-    $("sub").textContent = d.m2 + " m² in total, about " + k(d.total / d.m2) + " per m² all in";
+    $("sub").textContent = d.m2 ? d.m2 + " m² in total, about " + k(d.total / d.m2) + " per m² all in" : "Add a bedroom or bathroom to see your estimate";
     $("mid").textContent = k(d.total);
     $("barNum").textContent = k(d.total);
     $("barRng").textContent = k(d.total * (1 - SPREAD_LOW)) + " to " + k(d.total * (1 + SPREAD_HIGH)) + ", " + d.m2 + " m²";
@@ -330,7 +331,7 @@
     segs.innerHTML = ""; legend.innerHTML = "";
     d.rows.forEach(function (row, i) {
       var col = COLORS[row.idx !== undefined ? row.idx : i];
-      var share = row.amt / d.total, len = share * C;
+      var share = d.total ? row.amt / d.total : 0, len = share * C;
       var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       c.setAttribute("cx", 100); c.setAttribute("cy", 100); c.setAttribute("r", 72);
       c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 26);
@@ -368,7 +369,7 @@
     b.addEventListener("click", function () {
       var key = b.getAttribute("data-step"), d = parseInt(b.getAttribute("data-d"), 10);
       var max = key === "beds" ? 5 : 4;
-      state[key] = Math.max(1, Math.min(max, state[key] + d));
+      state[key] = Math.max(0, Math.min(max, state[key] + d));
       render();
     });
   });

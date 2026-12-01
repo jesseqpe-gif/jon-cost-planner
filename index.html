@@ -53,6 +53,7 @@ td .b{display:block;color:var(--muted);font-size:.78rem}
 .screen{display:none}.screen.on{display:block}
 .print{display:none}
 @media print{body{background:#fff;color:#000}.app>*:not(.print){display:none!important}.tabs{display:none}.print{display:block;color:#000;font:12pt/1.4 Arial,sans-serif}.print h1{font-size:18pt}.print table{font-size:10pt}.print td,.print th{border-color:#bbb;color:#000}.print th{color:#444}}
+.chk,.chk>*{min-width:0}.chk input[type=number]{max-width:100%;width:110px}table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}#s-extras,#s-rates{max-width:100%;overflow-x:hidden}
 </style></head>
 <body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:#030a06;color:#f1f5ef;display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div style="font:700 2.2rem/1 system-ui;color:#6fcf7a;margin-bottom:6px">JON</div><div style="color:#9db5a4;margin-bottom:18px">Cost Planner. Enter the access code from your download.</div><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="Access code" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1c3d2c;background:#10281a;color:#f1f5ef;font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#6fcf7a;color:#07170d;font:600 1rem system-ui">Open</button><div id="ge" style="color:#ef7a6b;margin-top:10px;min-height:1.2em"></div></form></div>
 <script>(function(){var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
@@ -69,6 +70,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     <select id="projSel" aria-label="Choose project"></select>
     <button class="sm" id="newBtn" type="button">New</button>
     <button class="sm" id="dupBtn" type="button">Copy</button>
+    <button class="sm" id="clrBtn" type="button">Clear</button>
     <button class="sm" id="delBtn" type="button">Delete</button>
   </div>
 </header>
@@ -302,7 +304,7 @@ var mem=null;
 function lsGet(k){try{return window.localStorage.getItem(k)}catch(e){return mem&&mem[k]||null}}
 function lsSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){mem=mem||{};mem[k]=v}}
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function newProject(name){return {name:name||"My project",loc:"Helderberg / Cape Town",finish:"Standard",rooms:10,kitM2:0,baths:1,bathM2:5,rBath:0,rKit:0,roof:0,plans:10000,fees:0,cont:15,vat:"No",contrib:0,term:20,prime:10.75,relp:0,stages:STAGES.map(function(s){return s[1]*100}),qAns:[],qTot:["","",""],xAns:[],xAmt:[]}}
+function newProject(name){return {name:name||"My project",loc:"Helderberg / Cape Town",finish:"Standard",rooms:0,kitM2:0,baths:0,bathM2:0,rBath:0,rKit:0,roof:0,plans:0,fees:0,cont:15,vat:"No",contrib:0,term:20,prime:10.75,relp:0,stages:STAGES.map(function(s){return s[1]*100}),qAns:[],qTot:["","",""],xAns:[],xAmt:[]}}
 function load(){
  var r=lsGet(RKEY);store.rates=r?mergeRates(JSON.parse(r)):clone(DEF_RATES);
  var p=lsGet(KEY);
@@ -315,10 +317,10 @@ function save(){lsSet(KEY,JSON.stringify({projects:store.projects,cur:store.cur}
 function saveRates(){lsSet(RKEY,JSON.stringify(store.rates))}
 function P(){return store.projects[store.cur]}
 function $(id){return document.getElementById(id)}
-function R(n){return "R"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function R(n){if(!isFinite(n)||Math.abs(n)>=1e15)return "R0";return "R"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function Rk(n){return R(Math.round(n/1000)*1000)}
 function pct(x){return (Math.round(x*1000)/10).toFixed(1)+"%"}
-function num(v){var x=parseFloat(v);return isNaN(x)||x<0?0:x}
+function num(v){var x=parseFloat(v);return isNaN(x)||x<0?0:Math.min(x,1e7)}
 function factor(p){var a=store.rates.areas;for(var i=0;i<a.length;i++){if(a[i][0]===p.loc)return a[i][1]}return 1}
 function calc(p){
  var rt=store.rates,f=factor(p),fin=p.finish;
@@ -517,6 +519,11 @@ $("finish").addEventListener("click",function(e){var b=e.target.closest("button"
 $("projSel").addEventListener("change",function(){store.cur=parseInt(this.value,10);save();fillForm()});
 $("newBtn").addEventListener("click",function(){store.projects.push(newProject("Project "+(store.projects.length+1)));store.cur=store.projects.length-1;save();fillForm();show("project")});
 $("dupBtn").addEventListener("click",function(){var c=clone(P());c.name=(c.name||"Project")+" copy";store.projects.push(c);store.cur=store.projects.length-1;save();fillForm()});
+$("clrBtn").addEventListener("click",function(){
+ if(this.getAttribute("data-arm")!=="1"){this.setAttribute("data-arm","1");this.textContent="Sure?";var t=this;setTimeout(function(){t.setAttribute("data-arm","0");t.textContent="Clear"},3000);return}
+ this.setAttribute("data-arm","0");this.textContent="Clear";
+ store.projects[store.cur]=newProject(P().name);save();fillForm();show("project")
+});
 $("delBtn").addEventListener("click",function(){
  if(this.getAttribute("data-arm")!=="1"){this.setAttribute("data-arm","1");this.textContent="Sure?";var t=this;setTimeout(function(){t.setAttribute("data-arm","0");t.textContent="Delete"},3000);return}
  this.setAttribute("data-arm","0");this.textContent="Delete";
