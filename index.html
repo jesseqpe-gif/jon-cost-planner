@@ -58,6 +58,8 @@ td .b{display:block;color:var(--muted);font-size:.78rem}
 <script>(function(){var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
 var g=document.getElementById("gate");function ok(){g.style.display="none"}
 var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+var hc=(location.hash||"").replace("#","").trim().toUpperCase();
+if(saved!==H&&hc){sha(hc).then(function(h){if(h===H){try{localStorage.setItem(K,H)}catch(e){}ok();try{history.replaceState(null,"",location.pathname)}catch(e){}}})}
 if(saved===H){ok()}else{g.style.display="flex";document.getElementById("gf").addEventListener("submit",function(e){e.preventDefault();sha(document.getElementById("gc").value.trim().toUpperCase()).then(function(h){if(h===H){try{localStorage.setItem(K,H)}catch(e){}ok()}else{document.getElementById("ge").textContent="That code is not right. Check your download."}})})}
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();</script>
 <div class="app" id="app">
