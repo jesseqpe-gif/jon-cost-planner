@@ -58,7 +58,22 @@ td .b{display:block;color:var(--muted);font-size:.78rem}
 .print{display:none}
 @media print{body{background:#fff;color:#000}.app>*:not(.print){display:none!important}.tabs{display:none}.print{display:block;color:#000;font:12pt/1.4 Arial,sans-serif}.print h1{font-size:18pt}.print table{font-size:10pt}.print td,.print th{border-color:#bbb;color:#000}.print th{color:#444}}
 .chk,.chk>*{min-width:0}.chk input[type=number]{max-width:100%;width:110px}table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}#s-extras,#s-rates{max-width:100%;overflow-x:hidden}
-</style></head>
+</style><style id="desk">@media(min-width:1000px){
+body{padding-left:250px}
+.tabs{top:0;bottom:0;right:auto;width:250px;flex-direction:column;justify-content:flex-start;gap:6px;padding:116px 14px 20px;background:#07140d;border:0;overflow-y:auto}
+.mark{position:fixed;left:28px;top:28px;z-index:31;color:#6fcf7a;font-size:2.4rem}
+.mark small{color:#9db5a4}
+.tabs button{flex:none;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;font-size:.95rem;font-weight:500;border-radius:12px;background:transparent;border:1px solid transparent;color:#d6e3d9;letter-spacing:0}
+.tabs button span{display:inline-block;width:1.5em;text-align:center;font-size:1.15rem;color:#6fcf7a}
+.tabs button:hover{background:#10281a}
+.tabs button[aria-selected=true]{background:#6fcf7a;color:#07170d;border-color:#6fcf7a;font-weight:700;box-shadow:none}
+.tabs button[aria-selected=true] span{color:#07170d}
+.app{max-width:1000px;padding:0 44px 60px}
+header.top{padding:28px 0 18px}
+table{display:table;width:100%}
+.panel{padding:24px}
+}</style>
+</head>
 <body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div style="font:700 2.2rem/1 system-ui;color:var(--accent);margin-bottom:6px">JON</div><div style="color:var(--muted);margin-bottom:18px">Cost Planner. Enter the access code from your download.</div><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="Access code" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:600 1rem system-ui">Open</button><div id="ge" style="color:var(--bad);margin-top:10px;min-height:1.2em"></div></form></div>
 <script>(function(){var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
 var g=document.getElementById("gate");function ok(){g.style.display="none"}
