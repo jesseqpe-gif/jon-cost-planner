@@ -269,7 +269,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   </div>
 </section>
 
-<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates include VAT unless you switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Small job prices are rough guides from public cost guides and are not quotes. Prices as of December 2026.</p>
+<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates are treated as including VAT. Some published guides quote without VAT, so if your builder quotes excluding VAT, switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Small job prices are rough guides from public cost guides and are not quotes. Rates checked December 2026.</p>
 
 <div class="print" id="printView"></div>
 </div>
@@ -287,9 +287,9 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 
 <script>
 var DEF_RATES={
- m2:{"Basic":9000,"Standard":12500,"High-end":20000},
+ m2:{"Basic":11000,"Standard":14500,"High-end":24000},
  bath:{"Basic":25000,"Standard":45000,"High-end":85000},
- kit:{"Basic":60000,"Standard":110000,"High-end":220000},
+ kit:{"Basic":60000,"Standard":125000,"High-end":250000},
  roof:{"Basic":650,"Standard":900,"High-end":1400},
  renoShare:0.8,vat:0.15,
  sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75},unit:{bath:{"Basic":25000,"Standard":45000,"Premium":75000},kit:{"Basic":45000,"Standard":120000,"Premium":300000},gey:{"Basic":7000,"Standard":9500,"Premium":25000},door:{"Basic":1750,"Standard":3250,"Premium":6000},win:{"Basic":3000,"Standard":4500,"Premium":6500},fence:{"Basic":600,"Standard":1100,"Premium":1800},pav:{"Basic":400,"Standard":550,"Premium":800},cor:{"Basic":60,"Standard":90,"Premium":150}}},
@@ -497,7 +497,7 @@ function renderRates(){
  h+="<h2 style=\"margin:18px 0 8px\">How the m² rate splits (indicative)</h2><table><tbody>"+rt.elements.map(function(e,i){return "<tr><td>"+esc(e[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-el=\""+i+"\" value=\""+(+(e[1]*100).toFixed(2))+"\" style=\"width:76px;text-align:right\"> %</td></tr>"}).join("")+"<tr class=\"sub\"><td>Total (must be 100%)</td><td class=\"n\"><span class=\"pill "+(Math.abs(es-1)<0.0001?"ok":"bad")+"\">"+(+(es*100).toFixed(2))+"%</span></td></tr></tbody></table>";
  h+=sjRateTable();
  $("rateTable").innerHTML=h;
- $("rateSrc").textContent="Sources: ProCompare 2025 (budget R7,000-9,500, standard R10,000-15,000, high-end R16,000-30,000+ per m², Gauteng), Fonster June 2026 (Cape Winelands R8,000-13,000 per m²), ooba Feb 2026 (Western Cape average R17,000 per m²; provincial averages used for area factors). Guides differ widely, which is why the estimate range is wide. Kitchen and re-roof rates are indicative; replace them with your own quotes.";
+ $("rateSrc").textContent="Sources (checked December 2026): Setout 2026 (Cape Town R10,170 to R15,820 per m²), SA Property Tools July 2026 (Western Cape R11,100 to R25,500 by finish), JDV Construction 2026 (Western Cape standard R12,000 to R18,000, premium R18,000 to R35,000), JXT Construction August 2026 (R12,500 to R42,000+), ooba 2026 (Western Cape average R17,000; provincial averages used for the area factors). Guides differ widely and some quote without VAT, which is why the estimate range is wide and you can switch VAT on. Bathroom: ProCompare 2026 (R19,000 to R69,000, average R44,000). Re-roof: ProCompare 2026 (R500 to R1,000 per m², average R800). Kitchen: ooba and Kandua (R85,000 to R250,000+); indicative, so replace with your own quotes.";
 }
 function fillForm(){
  var p=P();

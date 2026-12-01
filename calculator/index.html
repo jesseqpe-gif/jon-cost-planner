@@ -150,9 +150,9 @@
     <section class="panel">
       <h2><span class="step">1</span>Choose your finish</h2>
       <div class="cards" id="cards">
-        <button class="card" type="button" data-f="basic" aria-pressed="false"><span class="n">Basic</span><span class="p">R9 000 per m²</span><span class="d">Standard tiles, basic fittings</span></button>
-        <button class="card" type="button" data-f="standard" aria-pressed="true"><span class="n">Standard</span><span class="p">R12 500 per m²</span><span class="d">Good-quality tiles and fittings</span></button>
-        <button class="card" type="button" data-f="high" aria-pressed="false"><span class="n">High-end</span><span class="p">R20 000 per m²</span><span class="d">Premium materials throughout</span></button>
+        <button class="card" type="button" data-f="basic" aria-pressed="false"><span class="n">Basic</span><span class="p">R11 000 per m²</span><span class="d">Standard tiles, basic fittings</span></button>
+        <button class="card" type="button" data-f="standard" aria-pressed="true"><span class="n">Standard</span><span class="p">R14 500 per m²</span><span class="d">Good-quality tiles and fittings</span></button>
+        <button class="card" type="button" data-f="high" aria-pressed="false"><span class="n">High-end</span><span class="p">R24 000 per m²</span><span class="d">Premium materials throughout</span></button>
       </div>
     </section>
 
@@ -201,7 +201,7 @@
         <label class="opt"><input type="checkbox" data-x="kitchen"><span><span class="t">Add a kitchen</span><span class="s">Cupboards, counters, sink and basic appliances, by finish level</span></span><span class="a" data-a="kitchen"></span></label>
         <label class="opt"><input type="checkbox" data-x="plans" checked><span><span class="t">Plans and approvals</span><span class="s">Drawings and municipal submission fees</span></span><span class="a" data-a="plans"></span></label>
       </div>
-      <p class="fine" style="margin:12px 0 0">Extras are rough allowances based on average prices, not quotes. Contingency of 15% is always included, and prices include VAT.</p>
+      <p class="fine" style="margin:12px 0 0">Extras are rough allowances based on average prices, not quotes. Contingency of 15% is always included. Prices are treated as including VAT: if your builder quotes excluding VAT, add 15%. Rates checked December 2026.</p>
     </section>
 
     <section class="panel">
@@ -253,9 +253,9 @@
 
 <script>
   var RATES = {
-    basic:    { perM2: 9000,  fitout: 25000, cupboards: 9000,  aircon: 11000, kitchen: 60000 },
-    standard: { perM2: 12500, fitout: 45000, cupboards: 15000, aircon: 14000, kitchen: 110000 },
-    high:     { perM2: 20000, fitout: 85000, cupboards: 28000, aircon: 18000, kitchen: 220000 }
+    basic:    { perM2: 11000,  fitout: 25000, cupboards: 9000,  aircon: 11000, kitchen: 60000 },
+    standard: { perM2: 14500, fitout: 45000, cupboards: 15000, aircon: 14000, kitchen: 125000 },
+    high:     { perM2: 24000, fitout: 85000, cupboards: 28000, aircon: 18000, kitchen: 250000 }
   };
   var STRUCTURE_SHARE = 0.45, PLANS_APPROVALS = 10000, CONTINGENCY = 0.15, SPREAD_LOW = 0.10, SPREAD_HIGH = 0.25;
   var PRIME = 10.75, TERM_YEARS = 20;
