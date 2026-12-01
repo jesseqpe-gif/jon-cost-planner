@@ -559,4 +559,17 @@ function show(id){
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.getAttribute("data-go"))});
 load();fillForm();
 </script>
+<div id="inst" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;background:#0e2a1b;color:#f1f5ef;border:1px solid #2c5c41;border-radius:14px;padding:12px 14px;font:500 .95rem/1.35 Inter,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);align-items:center;gap:12px"><div style="flex:1" id="instt"></div><button id="instb" style="display:none;border:0;border-radius:10px;background:#6fcf7a;color:#07170d;font:700 .95rem system-ui;padding:10px 16px">Install</button><button id="instx" aria-label="Close" style="border:0;background:none;color:#9db5a4;font:700 1.3rem system-ui;padding:4px 8px;cursor:pointer">&times;</button></div>
+<script>(function(){var K="jon.install.dismissed",b=document.getElementById("inst"),t=document.getElementById("instt"),ib=document.getElementById("instb"),dp=null;
+function std(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}
+function gone(){try{return localStorage.getItem(K)==="1"}catch(e){return false}}
+function show(){if(std()||gone())return;b.style.display="flex"}
+function hide(f){b.style.display="none";if(f){try{localStorage.setItem(K,"1")}catch(e){}}}
+document.getElementById("instx").onclick=function(){hide(true)};
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;t.innerHTML="<b>Install this app</b><br>One tap, then it opens from your home screen like any other app.";ib.style.display="block";show()});
+ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;hide(true)})};
+window.addEventListener("appinstalled",function(){hide(true)});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(ios&&!std()){t.innerHTML="<b>Add this app to your home screen</b><br>Tap the <b>Share</b> button (square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.";setTimeout(show,2500)}
+})();</script>
 </body></html>
