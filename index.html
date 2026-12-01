@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JON Cost Planner</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#030a06"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cost Planner"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+
 <style>
 :root{--bg:#030a06;--bg2:#07140d;--surface:#0a1b12;--surface2:#10281a;--line:#1c3d2c;--fg:#f1f5ef;--muted:#9db5a4;--accent:#6fcf7a;--accent-fg:#07170d;--warn:#f2a65a;--bad:#ef7a6b;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
@@ -107,6 +108,59 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   <div class="bar"><button class="pri" type="button" data-go="estimate">See the estimate</button></div>
 </section>
 
+<section class="screen" id="s-jobs">
+  <div class="panel"><h2>Small jobs</h2>
+    <p class="note" style="margin:0 0 6px">Price one job, or add several. Enter the size in m². Leave a job at 0 if you do not need it. The area factor and the VAT choice come from your current project.</p>
+    <div id="sjHead"></div>
+  </div>
+  <div class="panel"><h2>Prep and paint</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_paintM2">Area to paint (m²)</label><input id="sj_paintM2" data-sj="paintM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Wall or ceiling surface, not floor area. Take off windows and doors if they are large.</div></div>
+      <div class="f"><label for="sj_paintWhere">Inside or outside</label><select id="sj_paintWhere" data-sj="paintWhere"><option>Interior</option><option>Exterior</option></select></div>
+      <div class="f"><label for="sj_paintPrep">How much prep do the walls need?</label><select id="sj_paintPrep" data-sj="paintPrep"><option>Light</option><option>Normal</option><option>Heavy</option></select><div class="hint">Light: wash and a few holes. Normal: scrape, fill cracks, sand and prime. Heavy: patch plaster, damp or peeling paint.</div></div>
+      <div class="f"><label for="sj_paintCoats">Number of coats</label><input id="sj_paintCoats" data-sj="paintCoats" type="number" inputmode="numeric" min="0" step="1"><div class="hint">Two coats is normal. Dark to light colours may need three.</div></div>
+      <div class="f"><label for="sj_paintQ">Paint quality</label><select id="sj_paintQ" data-sj="paintQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_paint" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Tiling</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_tileM2">Area to tile (m²)</label><input id="sj_tileM2" data-sj="tileM2" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="f"><label for="sj_tileWhere">Floor or wall</label><select id="sj_tileWhere" data-sj="tileWhere"><option>Floor</option><option>Wall</option></select></div>
+      <div class="f"><label for="sj_tileQ">Tile quality</label><select id="sj_tileQ" data-sj="tileQ"><option>Basic</option><option>Standard</option><option>Premium</option></select><div class="hint">Price of the tile itself. Basic is cheap ceramic, Premium is good porcelain or stone-look.</div></div>
+      <div class="f"><label for="sj_tileLevel">Does the surface need levelling?</label><select id="sj_tileLevel" data-sj="tileLevel"><option>No</option><option>Yes</option></select><div class="hint">Choose Yes if a screed or skim is needed first.</div></div>
+    </div>
+    <div id="sjo_tile" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Laminate flooring</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_floorM2">Floor area (m²)</label><input id="sj_floorM2" data-sj="floorM2" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="f"><label for="sj_floorQ">Quality</label><select id="sj_floorQ" data-sj="floorQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_floor" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Plastering</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_plasterM2">Wall area (m²)</label><input id="sj_plasterM2" data-sj="plasterM2" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="f"><label for="sj_plasterType">Type of work</label><select id="sj_plasterType" data-sj="plasterType"><option>Plaster</option><option>Skim</option></select><div class="hint">Plaster: new or re-plaster a wall. Skim: a thin finishing coat over a sound wall.</div></div>
+    </div>
+    <div id="sjo_plaster" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Ceiling</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_ceilM2">Ceiling area (m²)</label><input id="sj_ceilM2" data-sj="ceilM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">New ceiling boards and fitting. Painting the ceiling is under Prep and paint.</div></div>
+      <div class="f"><label for="sj_ceilQ">Quality</label><select id="sj_ceilQ" data-sj="ceilQ"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+    </div>
+    <div id="sjo_ceil" style="margin-top:12px"></div>
+  </div>
+  <div class="panel"><h2>Roof repaint</h2>
+    <div class="grid">
+      <div class="f"><label for="sj_roofM2">Roof area (m²)</label><input id="sj_roofM2" data-sj="roofM2" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Surface of the roof, not the floor below it. For replacing a roof use Re-roof on the Project tab.</div></div>
+    </div>
+    <div id="sjo_roof" style="margin-top:12px"></div>
+  </div>
+</section>
+
 <section class="screen" id="s-estimate">
   <div class="panel"><h2>Line-by-line estimate</h2><div id="estTable"></div>
     <p class="note" id="estNote"></p>
@@ -153,13 +207,14 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   </div>
 </section>
 
-<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates include VAT unless you switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Prices as of December 2026.</p>
+<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates include VAT unless you switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Small job prices are rough guides from public cost guides and are not quotes. Prices as of December 2026.</p>
 
 <div class="print" id="printView"></div>
 </div>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button role="tab" data-go="project" aria-selected="true"><span>&#9998;</span>Project</button>
+  <button role="tab" data-go="jobs" aria-selected="false"><span>&#9874;</span>Jobs</button>
   <button role="tab" data-go="estimate" aria-selected="false"><span>&#9638;</span>Estimate</button>
   <button role="tab" data-go="bond" aria-selected="false"><span>&#9783;</span>Bond</button>
   <button role="tab" data-go="stages" aria-selected="false"><span>&#9776;</span>Stages</button>
@@ -175,6 +230,7 @@ var DEF_RATES={
  kit:{"Basic":60000,"Standard":110000,"High-end":220000},
  roof:{"Basic":650,"Standard":900,"High-end":1400},
  renoShare:0.8,vat:0.15,
+ sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75}},
  areas:[["Helderberg / Cape Town",1],["Other Western Cape (rough)",0.9],["KwaZulu-Natal (rough)",0.98],["Gauteng (rough)",0.88],["Free State (rough)",0.75],["Eastern Cape (rough)",0.72],["Northern Cape (rough)",0.69],["Mpumalanga (rough)",0.61],["Limpopo (rough)",0.56],["North West (rough)",0.54]],
  elements:[["Foundations and floor slab",0.10],["Brickwork and walls",0.14],["Roof structure and covering",0.14],["Ceiling and insulation",0.04],["Structural extras (lintels, steel, damp-proofing)",0.03],["Plaster and paint",0.12],["Flooring",0.14],["Windows and doors",0.12],["Electrical (DB, plugs, lights)",0.10],["Skirtings, cornices and sundries",0.07]]
 };
@@ -236,6 +292,48 @@ function bond(p,c){
 function row(a,b,c,cls){return "<tr"+(cls?" class=\""+cls+"\"":"")+"><td>"+a+(b?"<span class=\"b\">"+b+"</span>":"")+"</td><td class=\"n\">"+c+"</td></tr>"}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
+
+var SJ_DEFAULT={paintM2:50,paintWhere:"Interior",paintPrep:"Normal",paintCoats:2,paintQ:"Standard",tileM2:0,tileWhere:"Floor",tileQ:"Standard",tileLevel:"No",floorM2:0,floorQ:"Standard",plasterM2:0,plasterType:"Plaster",ceilM2:0,ceilQ:"Standard",roofM2:0};
+function SJ(p){if(!p.sj)p.sj={};for(var k in SJ_DEFAULT){if(p.sj[k]===undefined)p.sj[k]=SJ_DEFAULT[k]}return p.sj}
+function calcSJ(p){
+ var s=SJ(p),r=store.rates.sj,f=factor(p),k=f*(p.vat==="Yes"?1+store.rates.vat:1),J={},tot=0;
+ function job(key,lines){var t=0;lines=lines.map(function(l){var a=l[2]*k;t+=a;return [l[0],l[1],a]});J[key]={amt:t,lines:lines};tot+=t}
+ var a=num(s.paintM2),ext=s.paintWhere==="Exterior",co=num(s.paintCoats),cov=ext?r.paint.covExt:r.paint.covInt,litres=a*co/cov,ppl=r.paint.price[s.paintQ]*(ext?r.paint.extMult:1);
+ job("paint",[["Painter labour",a+" m² x "+co+" coats x "+R(ext?r.paint.labExt:r.paint.labInt),a*co*(ext?r.paint.labExt:r.paint.labInt)],["Prep ("+s.paintPrep.toLowerCase()+")",a+" m² x "+R(r.paint.prep[s.paintPrep]),a*r.paint.prep[s.paintPrep]],["Paint",(Math.ceil(litres-1e-9))+" litres at about "+R(ppl)+" per litre",litres*ppl],["Masking, rollers and sundries",a+" m² x "+R(r.paint.sundries),a*r.paint.sundries]]);
+ J.paint.litres=Math.ceil(litres-1e-9);
+ a=num(s.tileM2);var tp=r.tile.price[s.tileQ],tl=s.tileWhere==="Wall"?r.tile.labWall:r.tile.labFloor;
+ job("tile",[["Tiles",a+" m² plus "+Math.round(r.tile.waste*100)+"% waste at "+R(tp),a*(1+r.tile.waste)*tp],["Tiler labour",a+" m² x "+R(tl),a*tl],["Adhesive and grout",a+" m² x "+R(r.tile.adhesive),a*r.tile.adhesive],["Levelling",s.tileLevel==="Yes"?a+" m² x "+R(r.tile.level):"Not needed",s.tileLevel==="Yes"?a*r.tile.level:0]]);
+ a=num(s.floorM2);var fp=r.floor.price[s.floorQ];
+ job("floor",[["Laminate",a+" m² plus "+Math.round(r.floor.waste*100)+"% waste at "+R(fp),a*(1+r.floor.waste)*fp],["Fitting labour",a+" m² x "+R(r.floor.labour),a*r.floor.labour],["Underlay",a+" m² x "+R(r.floor.underlay),a*r.floor.underlay]]);
+ a=num(s.plasterM2);var pr=s.plasterType==="Skim"?r.plaster.skim:r.plaster.plaster;
+ job("plaster",[[s.plasterType+" (materials and labour)",a+" m² x "+R(pr),a*pr]]);
+ a=num(s.ceilM2);
+ job("ceil",[["Ceiling boards and fitting",a+" m² x "+R(r.ceil[s.ceilQ]),a*r.ceil[s.ceilQ]]]);
+ a=num(s.roofM2);
+ job("roof",[["Roof paint and labour",a+" m² x "+R(r.roof.paint),a*r.roof.paint]]);
+ return {J:J,total:tot,low:Math.round(tot*0.9),high:Math.round(tot*1.25),f:f,vat:p.vat==="Yes"}
+}
+function sjRows(key,c,sizeKey){
+ var j=c.J[key],a=num(SJ(P())[sizeKey]);
+ if(!(a>0))return "<p class=\"note\">Enter a size above to see the cost.</p>";
+ var h="<table><tbody>";j.lines.forEach(function(l){h+=row(l[0],l[1],R(l[2]))});
+ h+=row("Estimated cost","Most likely figure",R(j.amt),"tot");
+ h+=row("Likely range","10% below to 25% above",R(j.amt*0.9)+" to "+R(j.amt*1.25));
+ h+=row("Cost per m²","",R(j.amt/a));
+ if(key==="paint")h+=row("Paint to buy","Rounded up to whole litres",j.litres+" litres");
+ return h+"</tbody></table>"
+}
+function renderJobs(){
+ var p=P(),c=calcSJ(p),s=SJ(p);
+ var h="<div class=\"stat\"><span>All the jobs below together</span><b style=\"color:var(--accent);font-size:1.15rem\">"+R(c.total)+"</b></div><div class=\"stat\"><span>Likely range</span><b>"+R(c.low)+" to "+R(c.high)+"</b></div><p class=\"note\">"+esc(p.loc)+" (factor "+c.f+")"+(c.vat?", VAT added":", rates include VAT")+". Change these on the Project tab.</p>";
+ $("sjHead").innerHTML=h;
+ $("sjo_paint").innerHTML=sjRows("paint",c,"paintM2");$("sjo_tile").innerHTML=sjRows("tile",c,"tileM2");$("sjo_floor").innerHTML=sjRows("floor",c,"floorM2");$("sjo_plaster").innerHTML=sjRows("plaster",c,"plasterM2");$("sjo_ceil").innerHTML=sjRows("ceil",c,"ceilM2");$("sjo_roof").innerHTML=sjRows("roof",c,"roofM2")
+}
+function fillJobs(){var s=SJ(P());Array.prototype.forEach.call(document.querySelectorAll("[data-sj]"),function(e){e.value=s[e.getAttribute("data-sj")]})}
+var SJR=[["Paint: labour per coat, inside (per m²)","paint.labInt"],["Paint: labour per coat, outside (per m²)","paint.labExt"],["Prep: light (per m²)","paint.prep.Light"],["Prep: normal (per m²)","paint.prep.Normal"],["Prep: heavy (per m²)","paint.prep.Heavy"],["Paint: basic (per litre)","paint.price.Basic"],["Paint: standard (per litre)","paint.price.Standard"],["Paint: premium (per litre)","paint.price.Premium"],["Outside paint costs this many times more","paint.extMult"],["Coverage inside (m² per litre per coat)","paint.covInt"],["Coverage outside (m² per litre per coat)","paint.covExt"],["Masking and sundries (per m²)","paint.sundries"],["Tile: basic (per m²)","tile.price.Basic"],["Tile: standard (per m²)","tile.price.Standard"],["Tile: premium (per m²)","tile.price.Premium"],["Tile waste (share, 0.1 = 10%)","tile.waste"],["Tiler labour, floor (per m²)","tile.labFloor"],["Tiler labour, wall (per m²)","tile.labWall"],["Adhesive and grout (per m²)","tile.adhesive"],["Levelling before tiling (per m²)","tile.level"],["Laminate: basic (per m²)","floor.price.Basic"],["Laminate: standard (per m²)","floor.price.Standard"],["Laminate: premium (per m²)","floor.price.Premium"],["Laminate waste (share, 0.1 = 10%)","floor.waste"],["Laminate fitting labour (per m²)","floor.labour"],["Underlay (per m²)","floor.underlay"],["Plaster (per m²)","plaster.plaster"],["Skim (per m²)","plaster.skim"],["Ceiling: basic (per m²)","ceil.Basic"],["Ceiling: standard (per m²)","ceil.Standard"],["Ceiling: premium (per m²)","ceil.Premium"],["Roof repaint (per m²)","roof.paint"]];
+function sjGet(path){var o=store.rates.sj,a=path.split(".");for(var i=0;i<a.length;i++)o=o[a[i]];return o}
+function sjSet(path,v){var o=store.rates.sj,a=path.split(".");for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function sjRateTable(){return "<h2 style=\"margin:18px 0 8px\">Small job rates</h2><p class=\"note\" style=\"margin:0 0 8px\">Used on the Jobs tab. Change them if you have local prices.</p><table><tbody>"+SJR.map(function(x){return "<tr><td>"+esc(x[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-sjr=\""+x[1]+"\" value=\""+sjGet(x[1])+"\" style=\"width:84px;text-align:right\"></td></tr>"}).join("")+"</tbody></table><p class=\"note\">Sources for small jobs: Kandua and ProCompare South Africa cost guides (2026): painting R63 to R250 per m² all in, painter labour R40 to R95 per m², tiling labour R150 to R300 per m², laminate fitting R80 to R150 per m², ceiling work R250 to R450 per m², roof painting R50 to R100 per m². Plaster and skim rates are indicative and not taken from a published guide. Replace them with your own quotes.</p>"}
 function renderAll(){
  var p=P(),c=calc(p),b=bond(p,c);
  $("heroName").textContent=p.name||"Estimated total";
@@ -283,7 +381,7 @@ function renderAll(){
  sh+="<h2 style=\"margin-top:18px\">Paid separately from the builder</h2><div class=\"stat\"><span>Plans and approvals</span><b>"+R(c.plans)+"</b></div><div class=\"stat\"><span>Professional fees</span><b>"+R(c.fees)+"</b></div><div class=\"stat\"><span>Contingency (keep in reserve)</span><b>"+R(c.cont)+"</b></div><p class=\"note\">Only spend the contingency if something unexpected comes up. Hold back some of the final payment until the snag list is cleared and compliance certificates are handed over.</p>";
  var keep=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-stage");
  if(keep===null||keep===undefined)$("stageTable").innerHTML=sh;else{updateStageTotals(c,sum)}
- renderQuoteOut(c);renderExtraOut(c);
+ renderQuoteOut(c);renderExtraOut(c);renderJobs();
 }
 function updateStageTotals(c,sum){
  var rows=document.querySelectorAll("#stageTable tbody tr");
@@ -332,6 +430,7 @@ function renderRates(){
  h+="<h2 style=\"margin:18px 0 8px\">Area factors</h2><table><tbody>"+rt.areas.map(function(a,i){return "<tr><td>"+esc(a[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-area=\""+i+"\" value=\""+a[1]+"\" style=\"width:84px;text-align:right\"></td></tr>"}).join("")+"</tbody></table>";
  var es=rt.elements.reduce(function(s,e){return s+e[1]},0);
  h+="<h2 style=\"margin:18px 0 8px\">How the m² rate splits (indicative)</h2><table><tbody>"+rt.elements.map(function(e,i){return "<tr><td>"+esc(e[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-el=\""+i+"\" value=\""+(+(e[1]*100).toFixed(2))+"\" style=\"width:76px;text-align:right\"> %</td></tr>"}).join("")+"<tr class=\"sub\"><td>Total (must be 100%)</td><td class=\"n\"><span class=\"pill "+(Math.abs(es-1)<0.0001?"ok":"bad")+"\">"+(+(es*100).toFixed(2))+"%</span></td></tr></tbody></table>";
+ h+=sjRateTable();
  $("rateTable").innerHTML=h;
  $("rateSrc").textContent="Sources: ProCompare 2025 (budget R7,000-9,500, standard R10,000-15,000, high-end R16,000-30,000+ per m², Gauteng), Fonster June 2026 (Cape Winelands R8,000-13,000 per m²), ooba Feb 2026 (Western Cape average R17,000 per m²; provincial averages used for area factors). Guides differ widely, which is why the estimate range is wide. Kitchen and re-roof rates are indicative; replace them with your own quotes.";
 }
@@ -344,7 +443,7 @@ function fillForm(){
  $("vat").value=p.vat;
  Array.prototype.forEach.call(document.querySelectorAll("#finish button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===p.finish?"true":"false")});
  $("finHint").textContent=FIN_HINT[p.finish]+" "+R(store.rates.m2[p.finish])+" per m².";
- renderQuotes();renderExtras();renderRates();renderAll()
+ renderQuotes();renderExtras();renderRates();fillJobs();renderAll()
 }
 function setP(k,v){P()[k]=v;save()}
 ["rooms","kitM2","baths","bathM2","rBath","rKit","roof","plans","fees","cont","contrib","term","prime","relp"].forEach(function(k){
@@ -364,7 +463,9 @@ $("delBtn").addEventListener("click",function(){
 });
 document.addEventListener("input",function(e){
  var t=e.target;
- if(t.hasAttribute("data-stage")){P().stages[parseInt(t.getAttribute("data-stage"),10)]=t.value===""?0:t.value;save();renderAll()}
+ if(t.hasAttribute("data-sj")){var v=t.value;if(t.type==="number"&&v==="")v=0;SJ(P())[t.getAttribute("data-sj")]=v;save();renderJobs()}
+ else if(t.hasAttribute("data-sjr")){sjSet(t.getAttribute("data-sjr"),num(t.value));saveRates();renderAll()}
+ else if(t.hasAttribute("data-stage")){P().stages[parseInt(t.getAttribute("data-stage"),10)]=t.value===""?0:t.value;save();renderAll()}
  else if(t.hasAttribute("data-xa")){P().xAmt[parseInt(t.getAttribute("data-xa"),10)]=t.value;save();renderAll()}
  else if(t.id==="qa"||t.id==="qb"||t.id==="qc"){P().qTot[{qa:0,qb:1,qc:2}[t.id]]=t.value;save();renderAll()}
  else if(t.hasAttribute("data-rate")){store.rates[t.getAttribute("data-rate")][t.getAttribute("data-f")]=num(t.value);saveRates();$("finHint").textContent=FIN_HINT[P().finish]+" "+R(store.rates.m2[P().finish])+" per m².";renderAll()}
@@ -375,9 +476,10 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){
  var t=e.target;
- if(t.hasAttribute("data-q")){var i=parseInt(t.getAttribute("data-q"),10),j=parseInt(t.getAttribute("data-j"),10);var a=P().qAns[i]||[];a[j]=t.value;P().qAns[i]=a;save();renderAll()}
+ if(t.hasAttribute("data-sj")){SJ(P())[t.getAttribute("data-sj")]=t.value;save();renderJobs()}
+ else if(t.hasAttribute("data-q")){var i=parseInt(t.getAttribute("data-q"),10),j=parseInt(t.getAttribute("data-j"),10);var a=P().qAns[i]||[];a[j]=t.value;P().qAns[i]=a;save();renderAll()}
  else if(t.hasAttribute("data-x")){P().xAns[parseInt(t.getAttribute("data-x"),10)]=t.value;save();renderAll()}
- else if(t.hasAttribute("data-rate")||t.hasAttribute("data-el")){renderRates()}
+ else if(t.hasAttribute("data-rate")||t.hasAttribute("data-el")||t.hasAttribute("data-sjr")){renderRates()}
 });
 $("rateReset").addEventListener("click",function(){store.rates=clone(DEF_RATES);saveRates();fillForm()});
 $("printBtn").addEventListener("click",function(){buildPrint();try{window.print()}catch(e){}});
@@ -389,6 +491,7 @@ function buildPrint(){
 }
 function show(id){
  Array.prototype.forEach.call(document.querySelectorAll(".screen"),function(s){s.classList.toggle("on",s.id==="s-"+id)});
+ var hh=document.querySelector(".hero");if(hh)hh.style.display=(id==="jobs"?"none":"");
  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-go")===id?"true":"false")});
  try{window.scrollTo(0,0)}catch(e){}
 }
