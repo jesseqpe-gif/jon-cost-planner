@@ -5,25 +5,31 @@
 <meta property="og:type" content="video.other">
 <meta property="og:title" content="Know your build cost first">
 <meta property="og:description" content="Home build and renovation cost planner for South Africa. Excel from R79.">
-<meta property="og:image" content="https://jesseqpe-gif.github.io/jon-cost-planner/ad/poster.jpg">
-<meta property="og:video" content="https://jesseqpe-gif.github.io/jon-cost-planner/ad/jon-ad-full.mp4">
+<meta property="og:image" content="https://jesseqpe-gif.github.io/jon-cost-planner/ad/poster-v3.jpg">
+<meta property="og:video" content="https://jesseqpe-gif.github.io/jon-cost-planner/ad/jon-ad-v3.mp4">
 <meta property="og:url" content="https://jesseqpe-gif.github.io/jon-cost-planner/ad/">
 <style>
-body{margin:0;background:#0b0f0c;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:16px;box-sizing:border-box}
-video{width:100%;max-width:420px;border-radius:14px;background:#000}
-a{display:block;margin-top:18px;padding:14px 26px;background:#2fbf5b;color:#06210f;font-weight:700;border-radius:12px;text-decoration:none}
+html,body{margin:0;background:#07140d;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#w{position:relative;width:100%;max-width:min(420px,calc((100dvh - 110px)*9/16));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+#go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;width:100%;background:rgba(3,10,6,.45);color:#fff;font:700 18px system-ui;cursor:pointer}
+#go i{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:#2fbf5b;color:#06210f;font-size:40px;font-style:normal;padding-left:6px;box-sizing:border-box}
+#cta{margin-top:14px;padding:14px 26px;background:#2fbf5b;color:#06210f;font-weight:700;border-radius:12px;text-decoration:none;font-size:17px}
 </style></head><body>
-<div style="position:relative;width:100%;max-width:420px"><video id="v" style="width:100%" src="jon-ad-full.mp4" poster="poster.jpg" controls playsinline></video><button id="p" aria-label="Play with sound" style="position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#2fbf5b;color:#06210f;font-size:34px;cursor:pointer">&#9654;</button></div>
+<div id="w">
+<video id="v" src="jon-ad-v3.mp4" poster="poster-v3.jpg" playsinline preload="auto"></video>
+<button id="go" type="button"><i>&#9654;</i><span>Tap to play with sound</span></button>
+</div>
+<a id="cta" href="https://jondevelopments.com/planner/">Get the cost planner</a>
 <script>
-var v=document.getElementById("v"),b=document.getElementById("p");
-b.innerHTML="&#128266; Tap for sound";b.style.cssText="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:auto;height:auto;border-radius:24px;border:0;background:#2fbf5b;color:#06210f;font:700 16px system-ui;padding:12px 20px;cursor:pointer;display:none";
-function unmute(){v.muted=false;v.volume=1;b.style.display="none"}
-b.onclick=function(){if(v.ended)v.currentTime=0;unmute();v.play()};
-v.onended=function(){b.innerHTML="&#8635; Watch again";b.style.display="block"};
+var v=document.getElementById("v"),g=document.getElementById("go"),t=g.querySelector("span"),ic=g.querySelector("i");
+function start(){g.style.display="none";v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){g.style.display="flex"})}
+g.onclick=function(){if(v.ended)v.currentTime=0;start()};
+v.onended=function(){t.textContent="Watch again";ic.innerHTML="&#8635;";ic.style.paddingLeft="0";g.style.display="flex"};
+/* Try to start with sound; phones that block this show the tap button instead (no muted start, so no audio glitch) */
 v.muted=false;
 var pr=v.play();
-if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play();b.style.display="block"});
-document.addEventListener("touchstart",function(){if(v.muted&&!v.ended)unmute()},{once:true});
+if(pr&&pr.then)pr.then(function(){g.style.display="none"}).catch(function(){g.style.display="flex"});
 </script>
-<a href="https://jondevelopments.com/planner/">Get the cost planner</a>
 </body></html>
