@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JON Cost Planner</title><script>(function(){var t="day";try{t=localStorage.getItem("jon.planner.theme")||"day"}catch(e){}document.documentElement.setAttribute("data-theme",t==="night"?"night":"day");})()</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#030a06"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cost Planner"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cost Planner</title><script>(function(){var t="day";try{t=localStorage.getItem("jon.planner.theme")||"day"}catch(e){}document.documentElement.setAttribute("data-theme",t==="night"?"night":"day");})()</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#030a06"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cost Planner"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 
 <style>
 :root{--bg:#e4e6e5;--bg2:#d9dcdb;--surface:#f6f7f6;--surface2:#ffffff;--line:#c5cac8;--fg:#1b221e;--muted:#59635e;--accent:#1c7a3a;--accent-fg:#ffffff;--warn:#a85d0a;--bad:#b3392b;--okbg:#d5eadb;--badbg:#f3d9d4;--warnbg:#f3e2c7;color-scheme:light}
@@ -74,7 +74,7 @@ table{display:table;width:100%}
 .panel{padding:24px}
 }</style>
 </head>
-<body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div style="font:700 2.2rem/1 system-ui;color:var(--accent);margin-bottom:6px">JON</div><div style="color:var(--muted);margin-bottom:18px">Cost Planner. Enter the access code from your download.</div><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="Access code" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:600 1rem system-ui">Open</button><div id="ge" style="color:var(--bad);margin-top:10px;min-height:1.2em"></div></form></div>
+<body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div id="gateName" style="font:700 2rem/1.1 system-ui;color:var(--accent);margin-bottom:6px">Cost Planner</div><div style="color:var(--muted);margin-bottom:18px">Enter the access code from your download.</div><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="Access code" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:600 1rem system-ui">Open</button><div id="ge" style="color:var(--bad);margin-top:10px;min-height:1.2em"></div></form></div>
 <script>(function(){var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
 var g=document.getElementById("gate");function ok(){g.style.display="none"}
 var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
@@ -84,7 +84,7 @@ if(saved===H){ok()}else{g.style.display="flex";document.getElementById("gf").add
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();</script>
 <div class="app" id="app">
 <header class="top">
-  <div class="mark">JON<small>Cost planner</small></div>
+  <div class="mark" id="brandMark"><img id="brandLogo" alt="" style="display:none;height:34px;width:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px"><span id="brandName">Cost planner</span><small id="brandSub">Build and renovation costs</small></div>
   <button id="themeBtn" type="button" aria-label="Switch between day and night mode"></button>
   <div class="proj">
     <select id="projSel" aria-label="Choose project"></select>
@@ -281,13 +281,22 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 </section>
 
 <section class="screen" id="s-rates">
+  <div class="panel" id="brandPanel"><h2>Your branding</h2><p class="note" style="margin:0 0 10px">Make this planner your own. Your app name, logo and colour show in the app, on the home-screen icon when you install it, and on printed estimates. Saved on this device only.</p>
+    <div class="f" style="margin-top:10px"><label for="bApp">App name (shown under the home-screen icon)</label><input id="bApp" type="text" maxlength="30" placeholder="Cost Planner"></div>
+    <div class="f" style="margin-top:10px"><label for="bBiz">Business name (top of the app and printed estimates)</label><input id="bBiz" type="text" maxlength="60" placeholder="Your business name"></div>
+    <div class="f" style="margin-top:10px"><label for="bContact">Contact line on printed estimates</label><input id="bContact" type="text" maxlength="120" placeholder="082 000 0000 | info@yourbusiness.co.za"></div>
+    <div class="f" style="margin-top:10px"><label for="bLogo">Logo or app icon (a square image works best)</label><input id="bLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+    <div class="f" style="margin-top:10px"><label for="bColor">Brand colour</label><input id="bColor" type="color" value="#1c7a3a" style="height:44px;padding:4px;width:90px"></div>
+    <div class="bar" style="margin-top:14px"><button type="button" id="bSave">Save branding</button> <button type="button" id="bReset">Remove my branding</button></div>
+    <p class="note" id="bMsg">To get your name and icon on your phone: save here first, then use "Add to Home Screen" or "Install app". If the planner is already installed, remove it and add it again.</p>
+  </div>
   <div class="panel"><h2>Rates</h2><p class="note" style="margin:0 0 10px">Average South African market rates. Change them if you have better local prices. Every screen updates. These apply to all your projects.</p><div id="rateTable"></div>
     <div class="bar"><button type="button" id="rateReset">Reset rates to default</button></div>
     <p class="note" id="rateSrc"></p>
   </div>
 </section>
 
-<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates are treated as including VAT. Some published guides quote without VAT, so if your builder quotes excluding VAT, switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. JON Developments accepts no liability for decisions made using this planner. Small job prices are rough guides from public cost guides and are not quotes. Rates checked December 2026.</p>
+<p class="fine" id="fine">This planner gives an ESTIMATE only. It is not a quote, a valuation, a bill of quantities or a binding price. Rates are average South African market rates from public cost guides (2025 and 2026), adjusted by area, and are not the prices of any one builder. The range runs from 10% below to 25% above the most likely figure because costs vary widely and often rise. Rates are treated as including VAT. Some published guides quote without VAT, so if your builder quotes excluding VAT, switch VAT to Yes. Bond figures are illustrations, not a loan offer or financial advice. Always use a registered professional and get municipal approval before you build. The makers of this planner accept no liability for decisions made using this planner. Small job prices are rough guides from public cost guides and are not quotes. Rates checked December 2026.</p>
 
 <div class="print" id="printView"></div>
 </div>
@@ -300,7 +309,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   <button role="tab" data-go="stages" aria-selected="false"><span>&#9776;</span>Stages</button>
   <button role="tab" data-go="quotes" aria-selected="false"><span>&#10003;</span>Quotes</button>
   <button role="tab" data-go="extras" aria-selected="false"><span>&#43;</span>Extras</button>
-  <button role="tab" data-go="rates" aria-selected="false"><span>&#9881;</span>Rates</button>
+  <button role="tab" data-go="rates" aria-selected="false"><span>&#9881;</span>Settings</button>
 </nav>
 
 <script>
@@ -573,8 +582,8 @@ $("rateReset").addEventListener("click",function(){store.rates=clone(DEF_RATES);
 $("printBtn").addEventListener("click",function(){buildPrint();try{window.print()}catch(e){}});
 function buildPrint(){
  var p=P(),c=calc(p),b=bond(p,c);
- var h="<h1>Cost estimate: "+esc(p.name||"My project")+"</h1><p>"+esc(p.loc)+" | "+esc(p.finish)+" finish | "+c.area.toFixed(1)+" m² of new building</p>"+$("estTable").innerHTML;
- h+="<p><b>Monthly bond repayment (illustration):</b> "+R(b.pay)+" at "+b.rate.toFixed(2)+"% over "+b.yrs+" years, financing "+R(b.fin)+".</p><p style=\"font-size:9pt\">"+esc($("fine").textContent)+"</p><p style=\"font-size:9pt\">JON Developments | jondevelopments.com</p>";
+ var h=brandPrintHead()+"<h1>Cost estimate: "+esc(p.name||"My project")+"</h1><p>"+esc(p.loc)+" | "+esc(p.finish)+" finish | "+c.area.toFixed(1)+" m² of new building</p>"+$("estTable").innerHTML;
+ h+="<p><b>Monthly bond repayment (illustration):</b> "+R(b.pay)+" at "+b.rate.toFixed(2)+"% over "+b.yrs+" years, financing "+R(b.fin)+".</p><p style=\"font-size:9pt\">"+esc($("fine").textContent)+"</p>"+brandPrintFoot();
  $("printView").innerHTML=h
 }
 function show(id){
@@ -584,6 +593,35 @@ function show(id){
  try{window.scrollTo(0,0)}catch(e){}
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.getAttribute("data-go"))});
+
+var BK="jon.planner.brand";
+function getBrand(){try{return JSON.parse(localStorage.getItem(BK)||"{}")}catch(e){return {}}}
+function setBrand(b){try{localStorage.setItem(BK,JSON.stringify(b))}catch(e){}}
+function absUrl(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function applyBrand(){
+ var b=getBrand(),app=(b.app||"Cost Planner").trim(),biz=(b.biz||"").trim();
+ document.title=app;
+ var nm=biz||app;$("brandName").textContent=nm;$("brandName").style.fontSize=nm.length>22?"1.15rem":nm.length>14?"1.45rem":"";$("brandSub").textContent=biz?app:"Build and renovation costs";
+ var lg=$("brandLogo");if(b.logo){lg.src=b.logo;lg.style.display="inline-block"}else{lg.removeAttribute("src");lg.style.display="none"}
+ var g=document.getElementById("gateName");if(g)g.textContent=biz||app;
+ if(b.color&&/^#[0-9a-f]{6}$/i.test(b.color)){document.documentElement.style.setProperty("--accent",b.color)}else{document.documentElement.style.removeProperty("--accent")}
+ var t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.setAttribute("content",app);
+ var icon=b.logo||absUrl("icon-512.png");
+ Array.prototype.forEach.call(document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]'),function(l){l.href=b.logo||"icon-192.png"});
+ if(b.color){var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",b.color)}
+ try{var base=location.href.split("#")[0].split("?")[0];var dir=base.substring(0,base.lastIndexOf("/")+1);
+  var m={name:app,short_name:app.slice(0,12),description:"Build and renovation cost planner",start_url:base,scope:dir,display:"standalone",orientation:"portrait",background_color:"#030a06",theme_color:b.color||"#030a06",
+   icons:b.logo?[{src:b.logo,sizes:"512x512",type:"image/png",purpose:"any"}]:[{src:absUrl("icon-192.png"),sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:absUrl("icon-512.png"),sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+  var ml=document.querySelector('link[rel="manifest"]');if(ml&&(b.app||b.logo||b.color)){ml.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}))}}catch(e){}
+}
+function brandPrintHead(){var b=getBrand();if(!b.biz&&!b.logo)return "";return "<div style=\"display:flex;align-items:center;gap:12px;border-bottom:2px solid #999;padding-bottom:8px;margin-bottom:12px\">"+(b.logo?"<img src=\""+b.logo+"\" style=\"height:56px;width:56px;object-fit:contain\">":"")+"<div><div style=\"font-size:16pt;font-weight:700\">"+esc(b.biz||"")+"</div><div style=\"font-size:9pt\">"+esc(b.contact||"")+"</div></div></div>"}
+function brandPrintFoot(){var b=getBrand();return b.biz?"<p style=\"font-size:9pt\">"+esc(b.biz)+(b.contact?" | "+esc(b.contact):"")+"</p>":""}
+function fillBrand(){var b=getBrand();$("bApp").value=b.app||"";$("bBiz").value=b.biz||"";$("bContact").value=b.contact||"";$("bColor").value=b.color||"#1c7a3a"}
+var pendingLogo=null;
+$("bLogo").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=512;var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,512,512);var s=Math.min(512/im.width,512/im.height)*0.86,w=im.width*s,h=im.height*s;x.drawImage(im,(512-w)/2,(512-h)/2,w,h);pendingLogo=c.toDataURL("image/png");$("bMsg").textContent="Logo ready. Press Save branding."};im.src=r.result};r.readAsDataURL(f)});
+$("bSave").addEventListener("click",function(){var b=getBrand();b.app=$("bApp").value.trim();b.biz=$("bBiz").value.trim();b.contact=$("bContact").value.trim();b.color=$("bColor").value;if(pendingLogo)b.logo=pendingLogo;setBrand(b);applyBrand();$("bMsg").textContent="Saved. To update the home-screen name and icon, remove the installed app and add it to your home screen again."});
+$("bReset").addEventListener("click",function(){setBrand({});pendingLogo=null;fillBrand();applyBrand();$("bMsg").textContent="Branding removed."});
+fillBrand();applyBrand();
 load();fillForm();
 </script>
 <div id="inst" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 .95rem/1.35 Inter,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);align-items:center;gap:12px"><div style="flex:1" id="instt"></div><button id="instb" style="display:none;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:700 .95rem system-ui;padding:10px 16px">Install</button><button id="instx" aria-label="Close" style="border:0;background:none;color:var(--muted);font:700 1.3rem system-ui;padding:4px 8px;cursor:pointer">&times;</button></div>
