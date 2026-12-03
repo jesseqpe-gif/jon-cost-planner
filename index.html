@@ -319,8 +319,8 @@ var DEF_RATES={
  kit:{"Basic":60000,"Standard":125000,"High-end":250000},
  roof:{"Basic":650,"Standard":900,"High-end":1400},
  renoShare:0.8,vat:0.15,
- sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75},unit:{bath:{"Basic":25000,"Standard":45000,"Premium":75000},kit:{"Basic":45000,"Standard":120000,"Premium":300000},gey:{"Basic":7000,"Standard":9500,"Premium":25000},door:{"Basic":1750,"Standard":3250,"Premium":6000},win:{"Basic":3000,"Standard":4500,"Premium":6500},fence:{"Basic":600,"Standard":1100,"Premium":1800},pav:{"Basic":400,"Standard":550,"Premium":800},cor:{"Basic":60,"Standard":90,"Premium":150}}},
- areas:[["Helderberg / Cape Town",1],["Other Western Cape (rough)",0.9],["KwaZulu-Natal (rough)",0.98],["Gauteng (rough)",0.88],["Free State (rough)",0.75],["Eastern Cape (rough)",0.72],["Northern Cape (rough)",0.69],["Mpumalanga (rough)",0.61],["Limpopo (rough)",0.56],["North West (rough)",0.54]],
+ sj:{paint:{labInt:22,labExt:30,prep:{"Light":15,"Normal":35,"Heavy":70},price:{"Basic":45,"Standard":65,"Premium":95},extMult:1.2,covInt:10,covExt:8,sundries:4},tile:{price:{"Basic":150,"Standard":300,"Premium":550},waste:0.1,labFloor:180,labWall:220,adhesive:90,level:70},floor:{price:{"Basic":220,"Standard":350,"Premium":600},waste:0.1,labour:115,underlay:20},plaster:{plaster:160,skim:90},ceil:{"Basic":260,"Standard":320,"Premium":420},roof:{paint:75},unit:{bath:{"Basic":20000,"Standard":36000,"Premium":68000},kit:{"Basic":48000,"Standard":100000,"Premium":200000},gey:{"Basic":7000,"Standard":9500,"Premium":25000},door:{"Basic":1750,"Standard":3250,"Premium":6000},win:{"Basic":3000,"Standard":4500,"Premium":6500},fence:{"Basic":600,"Standard":1100,"Premium":1800},pav:{"Basic":400,"Standard":550,"Premium":800},cor:{"Basic":60,"Standard":90,"Premium":150}}},
+ areas:[["Helderberg / Cape Town",1],["Other Western Cape (rough)",0.95],["KwaZulu-Natal (rough)",0.97],["Gauteng (rough)",0.95],["Free State (rough)",0.9],["Eastern Cape (rough)",0.92],["Northern Cape (rough)",0.92],["Mpumalanga (rough)",0.9],["Limpopo (rough)",0.88],["North West (rough)",0.88]],
  elements:[["Foundations and floor slab",0.10],["Brickwork and walls",0.14],["Roof structure and covering",0.14],["Ceiling and insulation",0.04],["Structural extras (lintels, steel, damp-proofing)",0.03],["Plaster and paint",0.12],["Flooring",0.14],["Windows and doors",0.12],["Electrical (DB, plugs, lights)",0.10],["Skirtings, cornices and sundries",0.07]]
 };
 var STAGES=[["Deposit and site setup",0.10,"Contract signed, site established"],["Foundations and floor slab",0.15,"Slab poured and inspected"],["Walls up to wall-plate",0.20,"Brickwork complete to roof level"],["Roof structure and covering",0.20,"Roof on and watertight"],["First fix (plumbing, electrical, plaster)",0.10,"Services in and plastering done"],["Finishes (tiles, paint, fittings)",0.15,"Finishes complete"],["Completion and handover",0.10,"Snag list cleared, certificates handed over"]];
@@ -341,7 +341,7 @@ function load(){
  if(!store.projects.length){store.projects=[newProject("My project")];store.cur=0}
  if(store.cur>=store.projects.length)store.cur=0
 }
-function mergeRates(r){var d=clone(DEF_RATES);for(var k in r){d[k]=r[k]}return d}
+function mergeRates(r){var d=clone(DEF_RATES);for(var k in r){d[k]=r[k]}var o=[1,0.9,0.98,0.88,0.75,0.72,0.69,0.61,0.56,0.54];if(r.areas&&r.areas.map(function(a){return a[1]}).join()===o.join()){d.areas=clone(DEF_RATES.areas)}if(r.sj&&r.sj.unit&&r.sj.unit.kit&&r.sj.unit.kit.Premium===300000&&r.sj.unit.bath&&r.sj.unit.bath.Premium===75000){d.sj.unit.kit=clone(DEF_RATES.sj.unit.kit);d.sj.unit.bath=clone(DEF_RATES.sj.unit.bath)}return d}
 function save(){lsSet(KEY,JSON.stringify({projects:store.projects,cur:store.cur}))}
 function saveRates(){lsSet(RKEY,JSON.stringify(store.rates))}
 function P(){return store.projects[store.cur]}
@@ -466,19 +466,19 @@ function renderAll(){
  b.sc.forEach(function(s){bo+="<tr><td>"+s.name+"<span class=\"b\">"+s.rate.toFixed(2)+"%</span></td><td class=\"n\">"+R(s.pay)+"</td><td class=\"n\">"+(Math.abs(s.diff)<0.5?"-":(s.diff>0?"+":"-")+R(Math.abs(s.diff)))+"</td></tr>"});
  bo+="</tbody></table><p class=\"note\">Illustration only. Not a loan offer or financial advice. Banks may lend differently for renovations and extensions. Fees, insurance and initiation costs are not included.</p>";
  $("bondOut").innerHTML=bo;
- var sum=p.stages.reduce(function(s,x){return s+num(x)},0),sh="<table><thead><tr><th>Stage</th><th class=\"n\">%</th><th class=\"n\">Amount</th></tr></thead><tbody>";
- STAGES.forEach(function(s,i){sh+="<tr><td>"+s[0]+"<span class=\"b\">Paid when: "+s[2]+"</span></td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-stage=\""+i+"\" value=\""+(+num(p.stages[i]).toFixed(2))+"\" style=\"width:76px;text-align:right\"></td><td class=\"n\">"+R(c.bld*num(p.stages[i])/100)+"</td></tr>"});
- sh+="<tr class=\"sub\"><td>Total</td><td class=\"n\"><span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span></td><td class=\"n\">"+R(c.bld*sum/100)+"</td></tr></tbody></table>";
+ var vm=p.vat==="Yes"?1+num(store.rates.vat):1;var sum=p.stages.reduce(function(s,x){return s+num(x)},0),sh="<table><thead><tr><th>Stage</th><th class=\"n\">%</th><th class=\"n\">Amount</th></tr></thead><tbody>";
+ STAGES.forEach(function(s,i){sh+="<tr><td>"+s[0]+"<span class=\"b\">Paid when: "+s[2]+"</span></td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-stage=\""+i+"\" value=\""+(+num(p.stages[i]).toFixed(2))+"\" style=\"width:76px;text-align:right\"></td><td class=\"n\">"+R(c.bld*vm*num(p.stages[i])/100)+"</td></tr>"});
+ sh+="<tr class=\"sub\"><td>Total</td><td class=\"n\"><span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span></td><td class=\"n\">"+R(c.bld*vm*sum/100)+"</td></tr></tbody></table>";
  sh+=Math.abs(sum-100)<0.01?"":"<p class=\"note\" style=\"color:var(--bad)\">Check: stages must add up to 100%.</p>";
- sh+="<h2 style=\"margin-top:18px\">Paid separately from the builder</h2><div class=\"stat\"><span>Plans and approvals</span><b>"+R(c.plans)+"</b></div><div class=\"stat\"><span>Professional fees</span><b>"+R(c.fees)+"</b></div><div class=\"stat\"><span>Contingency (keep in reserve)</span><b>"+R(c.cont)+"</b></div><p class=\"note\">Only spend the contingency if something unexpected comes up. Hold back some of the final payment until the snag list is cleared and compliance certificates are handed over.</p>";
+ sh+="<h2 style=\"margin-top:18px\">Paid separately from the builder</h2><div class=\"stat\"><span>Plans and approvals</span><b>"+R(c.plans)+"</b></div><div class=\"stat\"><span>Professional fees</span><b>"+R(c.fees*vm)+"</b></div><div class=\"stat\"><span>Contingency (keep in reserve)</span><b>"+R(c.cont*vm)+"</b></div><p class=\"note\">Only spend the contingency if something unexpected comes up. Hold back some of the final payment until the snag list is cleared and compliance certificates are handed over.</p>";
  var keep=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-stage");
  if(keep===null||keep===undefined)$("stageTable").innerHTML=sh;else{updateStageTotals(c,sum)}
  renderQuoteOut(c);renderExtraOut(c);renderJobs();
 }
 function updateStageTotals(c,sum){
  var rows=document.querySelectorAll("#stageTable tbody tr");
- for(var i=0;i<STAGES.length;i++){rows[i].children[2].textContent=R(c.bld*num(P().stages[i])/100)}
- var t=rows[STAGES.length];t.children[1].innerHTML="<span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span>";t.children[2].textContent=R(c.bld*sum/100)
+ var vm=P().vat==="Yes"?1+num(store.rates.vat):1;for(var i=0;i<STAGES.length;i++){rows[i].children[2].textContent=R(c.bld*vm*num(P().stages[i])/100)}
+ var t=rows[STAGES.length];t.children[1].innerHTML="<span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span>";t.children[2].textContent=R(c.bld*vm*sum/100)
 }
 function renderQuotes(){
  var p=P();
@@ -524,7 +524,7 @@ function renderRates(){
  h+="<h2 style=\"margin:18px 0 8px\">How the m² rate splits (indicative)</h2><table><tbody>"+rt.elements.map(function(e,i){return "<tr><td>"+esc(e[0])+"</td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-el=\""+i+"\" value=\""+(+(e[1]*100).toFixed(2))+"\" style=\"width:76px;text-align:right\"> %</td></tr>"}).join("")+"<tr class=\"sub\"><td>Total (must be 100%)</td><td class=\"n\"><span class=\"pill "+(Math.abs(es-1)<0.0001?"ok":"bad")+"\">"+(+(es*100).toFixed(2))+"%</span></td></tr></tbody></table>";
  h+=sjRateTable();
  $("rateTable").innerHTML=h;
- $("rateSrc").textContent="Sources (checked December 2026): Setout 2026 (Cape Town R10,170 to R15,820 per m²), SA Property Tools July 2026 (Western Cape R11,100 to R25,500 by finish), JDV Construction 2026 (Western Cape standard R12,000 to R18,000, premium R18,000 to R35,000), JXT Construction August 2026 (R12,500 to R42,000+), ooba 2026 (Western Cape average R17,000; provincial averages used for the area factors). Guides differ widely and some quote without VAT, which is why the estimate range is wide and you can switch VAT on. Bathroom: ProCompare 2026 (R19,000 to R69,000, average R44,000). Re-roof: ProCompare 2026 (R500 to R1,000 per m², average R800). Kitchen: ooba and Kandua (R85,000 to R250,000+); indicative, so replace with your own quotes.";
+ $("rateSrc").textContent="Sources (checked December 2026): Setout 2026 (Cape Town R10,170 to R15,820 per m²), SA Property Tools July 2026 (Western Cape R11,100 to R25,500 by finish), JDV Construction 2026 (Western Cape standard R12,000 to R18,000, premium R18,000 to R35,000), JXT Construction August 2026 (R12,500 to R42,000+), ooba 2026 (Western Cape average R17,000). Area factors are rough: material and labour costs differ much less between provinces than house prices do, so outside the Western Cape use local quotes where you can. Guides differ widely and some quote without VAT, which is why the estimate range is wide and you can switch VAT on. Bathroom: ProCompare 2026 (R19,000 to R69,000, average R44,000). Re-roof: ProCompare 2026 (R500 to R1,000 per m², average R800). Kitchen: ooba and Kandua (R85,000 to R250,000+); indicative, so replace with your own quotes.";
 }
 function fillForm(){
  var p=P();
