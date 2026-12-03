@@ -73,13 +73,10 @@ html,body{width:720px;height:1280px;overflow:hidden;background:#04110a;font-fami
  <div class="feat" id="s7c" style="top:770px"><b>Offline</b><span>No signal on site? No problem</span></div>
 </div>
 <div class="s" id="s9">
- <div class="big" id="s9n" style="top:150px;font-size:120px;display:flex;justify-content:center;align-items:baseline;gap:16px"><b style="color:#6CCF7A;font-weight:800;letter-spacing:-4px">JON</b><span style="font-size:20px;font-weight:400;color:#DDE3E6;letter-spacing:6px">DEVELOPMENTS</span></div>
- <div class="k" id="s9k" style="top:320px;font-size:20px">COST PLANNER</div>
- <div class="big" id="s9r" style="top:380px;color:#6CCF7A">R129</div>
- <div class="t" id="s9i" style="top:620px;font-size:30px;font-weight:600">Phone app + Excel + offline app</div>
- <div class="pill" id="s9l" style="transform:translateX(-50%);top:700px;border:1px solid #6CCF7A;color:#6CCF7A">Launch price until 31 December</div>
- <div class="t" id="s9g" style="top:800px;font-size:40px;font-weight:700">Know your build cost <span class="g">first.</span></div>
- <div class="pill" id="s9p" style="transform:translateX(-50%);top:930px;background:#6CCF7A;color:#07170d">Link in bio</div>
+ <div class="k" id="s9k" style="top:420px;font-size:22px">COST PLANNER</div>
+ <div class="big" id="s9r" style="top:470px;font-size:220px;color:#6CCF7A">R129</div>
+ <div class="pill" id="s9l" style="transform:translateX(-50%);top:720px;border:1px solid #6CCF7A;color:#6CCF7A">Launch price until 31 December</div>
+ <div class="pill" id="s9p" style="transform:translateX(-50%);top:830px;background:#6CCF7A;color:#07170d">Link in bio</div>
  <div class="foot">Indicative estimates. Building costs and rates change, so type in your own.</div>
 </div>
 <script>
@@ -94,7 +91,6 @@ window.render=function(t){
  rise('s4p',t,4.9,.5,120);rise('s4a',t,5.4);rise('s4b',t,5.7);rise('s5p',t,6.6,.01,0);rise('s5a',t,6.9);rise('s5b',t,7.3);
  rise('s6b',t,8.3,.5,120);rise('s6a',t,8.5,.5,120);rise('s6c',t,8.7,.5,120);rise('s6t1',t,9.2);rise('s6t2',t,9.4);rise('s6t3',t,9.6);
  rise('s7a',t,11.0);rise('s7b',t,11.5);rise('s7c',t,12.0);rise('s9n',t,13.6,.5,15);rise('s9k',t,13.9);rise('s9r',t,14.1,.5,15);rise('s9i',t,14.5);rise('s9l',t,14.8);rise('s9g',t,15.1);rise('s9p',t,15.9);
- document.getElementById('lg').style.opacity=Math.max(0,Math.min(1,(13.4-t)/.3));
  document.getElementById('b1').style.transform='translate('+(Math.sin(t*.5)*60)+'px,'+(Math.cos(t*.4)*80)+'px)';
  document.getElementById('b2').style.transform='translate('+(Math.cos(t*.45)*-60)+'px,'+(Math.sin(t*.35)*60)+'px)';
 };
