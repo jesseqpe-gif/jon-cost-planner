@@ -1,26 +1,30 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:720px;height:1280px;overflow:hidden;background:#04110a;font-family:"Inter Display","Inter",sans-serif;color:#F3F7F4}
+html,body{width:720px;height:1280px;overflow:hidden;background:#04110a;font-family:"SG",sans-serif;color:#F3F7F4}
 #bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 20%,#0d3a24 0%,#06190f 55%,#030c07 100%)}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
-.logo{position:absolute;left:44px;top:40px;font-weight:800;font-size:26px;letter-spacing:1px}
+.logo{position:absolute;left:44px;top:40px;font-weight:700;font-size:26px;letter-spacing:1px}
 .logo small{display:block;font-size:9px;letter-spacing:4px;font-weight:600;opacity:.75;margin-top:2px}
 .s{position:absolute;inset:0;opacity:0}
-.k{position:absolute;left:0;right:0;text-align:center;font-size:17px;letter-spacing:5px;font-weight:600;color:#9fd8b0}
-.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:800;font-size:68px;line-height:1.05}
-.g{color:#5fd48a}.a{color:#F5B13D}
+.k{color:#9fe8cf;position:absolute;left:0;right:0;text-align:center;font-size:17px;letter-spacing:5px;font-weight:600;}
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:700;font-size:68px;line-height:1.05}
+.g{color:#2fdcb4}.a{color:#F5B13D}
 .card{position:absolute;left:70px;right:70px;height:78px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:24px}
 .card b{font-size:30px}
 .pill{position:absolute;left:50%;transform:translateX(-50%);padding:12px 26px;border-radius:40px;font-weight:700;font-size:24px;white-space:nowrap}
 .phone{position:absolute;width:300px;height:650px;border-radius:44px;background:#0b0f0d;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .phone img{width:280px;height:630px;border-radius:34px;object-fit:cover;object-position:top;display:block}
-.tag{position:absolute;padding:12px 20px;border-radius:14px;font-weight:800;font-size:24px;background:#F5B13D;color:#1a1a1a;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.tag.gr{background:#5fd48a;color:#062012}
+.tag{position:absolute;padding:12px 20px;border-radius:14px;font-weight:700;font-size:24px;background:#F5B13D;color:#1a1a1a;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tag.gr{background:linear-gradient(90deg,#22e08a,#17c3d6);color:#04140c}
 .feat{position:absolute;left:70px;right:70px;height:120px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:24px 30px}
 .feat b{display:block;font-size:34px}.feat span{font-size:21px;opacity:.75}
-.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:200px;line-height:1}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:200px;line-height:1}
+.jon{background:linear-gradient(90deg,#22e08a,#17c3d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .foot{position:absolute;left:60px;right:60px;bottom:50px;text-align:center;font-size:16px;opacity:.6}
 </style></head><body>
 <div id="bg"></div>
@@ -80,10 +84,10 @@ html,body{width:720px;height:1280px;overflow:hidden;background:#04110a;font-fami
  <div class="pill" style="top:770px;border:1px solid #5fd48a;color:#5fd48a">Launch price until 31 December</div>
 </div>
 <div class="s" id="s9">
- <div class="big g" id="s9n" style="top:330px;font-size:190px">JON</div>
- <div class="k" style="top:600px;color:#F3F7F4;font-size:20px">COST PLANNER</div>
+ <div class="big jon" id="s9n" style="top:300px;font-size:250px">JON</div>
+ <div class="k" style="top:600px;font-size:20px">COST PLANNER</div>
  <div class="t" style="top:670px;font-size:44px;font-weight:700">Know your build cost<br><span class="g">first.</span></div>
- <div class="pill" id="s9p" style="top:840px;background:#5fd48a;color:#062012">Link in bio</div>
+ <div class="pill" id="s9p" style="top:840px;background:linear-gradient(90deg,#22e08a,#17c3d6);color:#04140c">Link in bio</div>
  <div class="foot">Indicative estimates. Building costs and rates change, so type in your own.</div>
 </div>
 <script>
