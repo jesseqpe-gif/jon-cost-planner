@@ -361,12 +361,13 @@ function aiSlip(fill){aiBox("Ask AI to read the slip",false,"",function(){return
   if(!(r.total>0)){alert("Could not find the total in that answer. Paste the whole answer from your AI.");return false}fill(r);return true},"Attach the photo of the slip in your AI app.")}
 
 /* ---------- cost planner ---------- */
-function openEstimate(jid){try{localStorage.setItem(PLANNER_KEY,PLANNER_H)}catch(e){}var f=$("estF");if(!f.src)f.src="../index.html";$("est").style.display="flex";$("est").dataset.job=jid}
+function openEstimate(jid){try{localStorage.setItem(PLANNER_KEY,PLANNER_H)}catch(e){}var f=$("estF");if(!f.src){f.onerror=function(){alert("The cost planner could not be opened. Check your internet connection and try again.")};f.src="../index.html"}$("est").style.display="flex";$("est").dataset.job=jid}
 $("estClose").onclick=function(){$("est").style.display="none"};
-$("estAdd").onclick=function(){var w=$("estF").contentWindow,jid=$("est").dataset.job;try{var p=JSON.parse(JSON.stringify(w.P()));p.vat=S.biz.vat?"Yes":"No";var c=w.calc(p),sj=w.calcSJ(p),fin=p.finish,lines=[];
+$("estAdd").onclick=function(){var w=$("estF").contentWindow,jid=$("est").dataset.job;try{var p=JSON.parse(JSON.stringify(w.P()));p.vat=S.biz.vat?"Yes":"No";var c=w.calc(p),sj=w.calcSJ(p),fin=p.finish,lines=[],vm=S.biz.vat?1/(1+VAT):1;
   function add(d,a){if(a>0.5)lines.push({d:d,q:1,u:"item",r:Math.round(a)})}
-  if(c.newBuild>0)add("New building work: "+c.area.toFixed(1)+" m², "+fin.toLowerCase()+" finish (foundations, walls, roof, ceilings, plaster and paint, flooring, windows and doors, electrical)",c.newBuild);
-  add("New bathroom fit-out ("+p.baths+")",c.bathFit);add("New kitchen fit-out",c.kitFit);add("Bathroom renovation ("+p.rBath+")",c.renoBath);add("Kitchen renovation ("+p.rKit+")",c.renoKit);add("Re-roof ("+p.roof+" m²)",c.roof);
+  function addP(d,a){add(d,a*vm)}
+  if(c.newBuild>0)addP("New building work: "+c.area.toFixed(1)+" m², "+fin.toLowerCase()+" finish (foundations, walls, roof, ceilings, plaster and paint, flooring, windows and doors, electrical)",c.newBuild);
+  addP("New bathroom fit-out ("+p.baths+")",c.bathFit);addP("New kitchen fit-out",c.kitFit);addP("Bathroom renovation ("+p.rBath+")",c.renoBath);addP("Kitchen renovation ("+p.rKit+")",c.renoKit);addP("Re-roof ("+p.roof+" m²)",c.roof);
   var nm={paint:"Painting",tile:"Tiling",floor:"Laminate flooring",plaster:"Plastering",ceil:"Ceilings",roof:"Roof painting",bath:"Bathroom refit",kit:"Kitchen refit",gey:"Geyser",door:"Doors",win:"Windows",fence:"Fencing",pav:"Paving",cor:"Cornices"};
   for(var k in sj.J){add(nm[k]||k,sj.J[k].amt)}
   if(!lines.length){alert("The cost planner has no amounts yet. Fill in the project or jobs first.");return}
