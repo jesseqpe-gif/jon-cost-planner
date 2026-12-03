@@ -11,8 +11,8 @@ return out}'''
 issues={}
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':int(os.environ.get('W',720)),'height':int(os.environ.get('H',1280))}); pg.goto('file://'+src); pg.wait_for_timeout(500)
-    for i in range(0,640,3):
+    for i in range(0,int(os.environ.get("NF",640)),3):
         for x in pg.evaluate(JS,i/30): issues.setdefault(x,[]).append(round(i/30,1))
     b.close()
 for k,v in issues.items(): print(k,'at',v[0],'-',v[-1],'s')
-print('frames checked:',len(range(0,640,3)),'issues:',len(issues))
+print('frames checked:',len(range(0,int(os.environ.get("NF",640)),3)),'issues:',len(issues))
