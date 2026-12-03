@@ -38,17 +38,17 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#141317;font-fam
  <div class="card" id="s1c" style="top:480px"><span>M. Jacobs · 5 days late</span><b>R15 690</b></div>
 </div>
 <div class="s" id="s2">
- <div class="t" style="top:360px">Quotes on<br><span class="a">paper?</span></div>
+ <div class="t" style="top:360px">The paperwork<br><span class="a">never stops.</span></div>
  <div class="card" style="top:360px"><span>Quote in a notebook</span><b>R ? ? ?</b></div>
  <div class="card" id="s2c" style="top:480px"><span>Slips in the cubby</span><b>lost</b></div>
  <div class="pill" id="s2p" style="left:1120px;top:620px;background:rgba(230,120,35,.15);border:1px solid #E67823;color:#E67823">Where did the money go?</div>
 </div>
 <div class="s" id="s3">
- <div class="k" style="top:310px">AND THE CLIENT WANTS EXTRAS</div>
- <div class="t" style="top:360px">Extra work<br><span class="g">never paid?</span></div>
- <div class="card" id="s3a" style="top:350px"><span>+ Extra plug points</span><b>R3 400</b></div>
- <div class="card" id="s3b" style="top:470px"><span>+ Move the basin</span><b>R2 800</b></div>
- <div class="t a" id="s3t" style="left:1120px;width:700px;top:610px;font-size:56px;white-space:nowrap">Approved? Who knows.</div>
+ <div class="t" style="top:380px">All of this,<br><span class="g">every week.</span></div>
+ <div class="card" id="s3a" style="top:250px"><span>Quotes</span><b>Q-0007</b></div>
+ <div class="card" id="s3b" style="top:370px"><span>Invoices</span><b>INV-0013</b></div>
+ <div class="card" id="s3c" style="top:490px"><span>Extras</span><b>+ R3 400</b></div>
+ <div class="card" id="s3d" style="top:610px"><span>Slips</span><b>R2 480</b></div>
 </div>
 <div class="s" id="s4">
  <div class="t" style="top:380px">Know who<br><span class="g">owes you.</span></div>
@@ -61,13 +61,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#141317;font-fam
  <div class="tag gr" id="s5a" style="left:960px;top:760px">Quote → invoice → paid</div>
 </div>
 <div class="s" id="s6">
- <div class="t" style="top:380px">Everything in<br><span class="g">one place.</span></div>
+ <div class="t" style="top:380px">All on<br><span class="g">your phone.</span></div>
  <div class="phone" id="s6a" style="left:920px;top:110px;transform:scale(.8) rotate(-7deg)"><img src="shots/jobs.png"></div>
  <div class="phone" id="s6c" style="left:1440px;top:110px;transform:scale(.8) rotate(7deg)"><img src="shots/exps.png"></div>
  <div class="phone" id="s6b" style="left:1180px;top:90px;transform:scale(.84)"><img src="shots/home.png"></div>
 </div>
 <div class="s" id="s7">
- <div class="t" style="top:380px">Phone. Offline.<br><span class="g">Your own AI.</span></div>
+ <div class="t" style="top:380px">Even offline,<br><span class="g">on site.</span></div>
  <div class="feat" id="s7a" style="top:250px"><b>Quotes &amp; invoices</b><span>Variations, retention, slips</span></div>
  <div class="feat" id="s7b" style="top:430px"><b>Offline</b><span>No signal on site? No problem</span></div>
  <div class="feat" id="s7c" style="top:610px"><b>Your own AI</b><span>ChatGPT, Gemini, Claude, Copilot</span></div>
@@ -75,7 +75,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#141317;font-fam
 <div class="s" id="s9">
  <div id="s9z" style="position:absolute;left:80px;width:1240px;top:235px;height:26px;background:repeating-linear-gradient(135deg,#E67823 0 22px,#141317 22px 44px)"></div>
  <div class="k" id="s9k" style="left:140px;top:300px;font-size:28px">CONTRACTOR APP</div>
- <div class="t" id="s9t" style="left:140px;width:1180px;top:330px;font-size:70px">Run your business<br>from your phone.</div>
+ <div class="t" id="s9t" style="left:140px;width:1180px;top:330px;font-size:70px">For the builder who<br>runs his own business.</div>
  <div class="big" id="s9r" style="left:140px;top:530px;font-size:150px;color:#E67823">R249</div>
  <div class="pill" id="s9l" style="left:140px;top:715px;background:#E67823;color:#1b1206">Launch price · coming this Christmas</div>
  <img id="s9q" src="shots/qr-follow.png" style="position:absolute;left:1440px;top:300px;width:340px;height:340px;border-radius:18px">
@@ -90,17 +90,17 @@ const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
 function rise(id,t,start,dur=.45,dist=40){const e=document.getElementById(id);if(!e)return;const p=ease((t-start)/dur);e.style.opacity=p;const base=e.dataset.tf||(e.dataset.tf=e.style.transform||'');e.style.transform=base+' translateY('+((1-p)*dist)+'px)'}
 const tap=(t,T)=>{const d=t-T;return d>=0&&d<.3?Math.sin(d/.3*Math.PI):0};
 function deco(t){const mt=document.getElementById('mt');if(mt){const p=ease((t-14.0)/.8);mt.style.opacity=p;mt.style.transform='translateY('+((1-p)*-140)+'px) rotate('+(Math.sin(t*1.8)*3)+'deg)'}
- const hd=document.getElementById('hd'),rp=document.getElementById('rp');if(hd){const p=ease((t-19.2)/.5);hd.style.opacity=Math.min(p,Math.max(0,(23.9-t)/.3));
-  hd.style.transform='translate('+((1-p)*90)+'px,'+((1-p)*130)+'px) scale('+(1-.12*(tap(t,19.8)+tap(t,21.0)))+')';
-  let o=0,s=0;for(const T of [19.9,21.1]){const d=t-T;if(d>=0&&d<.6){o=1-d/.6;s=.3+d/.6*1.7}}rp.style.opacity=o;rp.style.transform='translate(-50%,-50%) scale('+s+')'}}
+ const hd=document.getElementById('hd'),rp=document.getElementById('rp');if(hd){const p=ease((t-22.2)/.5);hd.style.opacity=Math.min(p,Math.max(0,(23.9-t)/.3));
+  hd.style.transform='translate('+((1-p)*90)+'px,'+((1-p)*130)+'px) scale('+(1-.12*(tap(t,22.7)+tap(t,23.4)))+')';
+  let o=0,s=0;for(const T of [22.8,23.5]){const d=t-T;if(d>=0&&d<.6){o=1-d/.6;s=.3+d/.6*1.7}}rp.style.opacity=o;rp.style.transform='translate(-50%,-50%) scale('+s+')'}}
 window.render=function(t){deco(t);
  for(const [id,a,b] of S){const e=document.getElementById(id);let o=0;
   if(t>=a&&t<b){o=Math.min(1,(t-a)/.22,(b-t)/.22); if(id==='s9')o=Math.min(1,(t-a)/.3)} e.style.opacity=Math.max(0,o);
   e.style.transform='translateY('+((1-Math.max(0,Math.min(1,(t-a)/.3)))*20)+'px)'}
- rise('s1c',t,0.6);rise('s2c',t,2.8);rise('s2p',t,3.2);rise('s3a',t,5.5);rise('s3b',t,5.8);rise('s3t',t,6.1);
+ rise('s1c',t,0.6);rise('s2c',t,2.8);rise('s2p',t,3.2);rise('s3a',t,5.3);rise('s3b',t,5.9);rise('s3c',t,6.9);rise('s3d',t,8.0);
  rise('s4p',t,12.6,.5,40);rise('s4a',t,13.1);rise('s4b',t,13.4);rise('s5p',t,14.0,.01,0);rise('s5a',t,14.3);rise('s5b',t,14.7);
  rise('s6b',t,8.8,.5,120);rise('s6a',t,9.0,.5,120);rise('s6c',t,9.2,.5,120);rise('s6t1',t,9.7);rise('s6t2',t,9.9);rise('s6t3',t,10.1);
- rise('s7a',t,16.1);rise('s7b',t,16.6);rise('s7c',t,17.1);rise('s9z',t,17.8,.4,0);rise('s9t',t,18.1);rise('s9k',t,18.1);rise('s9r',t,18.3,.5,15);rise('s9i',t,18.7);rise('s9l',t,19.0);rise('s9g',t,19.3);rise('s9q',t,20.1,.5,20);rise('s9p',t,20.3);
+ rise('s7a',t,15.9);rise('s7b',t,16.1);rise('s7c',t,16.3);rise('s9z',t,17.8,.4,0);rise('s9t',t,18.6);rise('s9k',t,18.4);rise('s9r',t,21.0,.5,15);rise('s9i',t,18.7);rise('s9l',t,21.2);rise('s9g',t,19.3);rise('s9q',t,21.8,.5,20);rise('s9p',t,22.0);
  document.getElementById('b1').style.transform='translate('+(Math.sin(t*.5)*60)+'px,'+(Math.cos(t*.4)*80)+'px)';
  document.getElementById('b2').style.transform='translate('+(Math.cos(t*.45)*-60)+'px,'+(Math.sin(t*.35)*60)+'px)';
 };
