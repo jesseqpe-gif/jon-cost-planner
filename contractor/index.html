@@ -291,18 +291,44 @@ function invForm(jid,fromQ){var qs=jobDocs(jid,"Q").filter(function(q){return q.
 function payForm(d){var bal=totals(d).due-paid(d);modal("<h2>Record payment on "+esc(d.no)+"</h2><label class='cap'>Amount (R)</label><input id='mpA' type='number' inputmode='decimal' value='"+(Math.round(bal*100)/100)+"'><label class='cap'>Date</label><input id='mpD' type='date' value='"+today()+"'><label class='cap'>How</label><select id='mpM'><option>EFT</option><option>Cash</option><option>Card</option><option>Other</option></select><label class='cap'>Reference (optional)</label><input id='mpR'><div class='row' style='margin-top:14px'><button class='pri' id='mpGo'>Save payment</button><button id='mpX'>Cancel</button></div>");
  $("mpX").onclick=closeModal;$("mpGo").onclick=function(){var a=num($("mpA").value);if(!(a>0)){alert("Type the amount received.");return}S.pays.push({id:uid(),docId:d.id,date:$("mpD").value||today(),amt:a,method:$("mpM").value,ref:$("mpR").value.trim()});save(true);closeModal();render()}}
 function expForm(e,jid){e=e||{};var isNew=!e.id,ph=null;
- modal("<h2>"+(isNew?"Add expense":"Expense")+"</h2><div class='row'><button class='pri' id='meCam'>"+(e.photo?"Retake slip photo":"Photo of the slip")+"</button></div><div id='mePrev' style='margin-top:8px'></div>"+
+ modal("<h2>"+(isNew?"Add expense":"Expense")+"</h2><div class='row'><button class='pri' id='meCam'>&#128247; "+(e.photo?"Retake slip photo":"Take photo of slip")+"</button><button id='meGal'>Choose photo</button></div><p class='note' id='meOcr'>"+(isNew?"The app reads the slip and fills in the amount, date and supplier. Check them before you save.":"")+"</p><div id='mePrev' style='margin-top:8px'></div>"+
  "<div class='grid'><div><label class='cap'>Amount (R)</label><input id='meA' type='number' inputmode='decimal' value='"+esc(e.amt||"")+"'></div><div><label class='cap'>Date</label><input id='meD' type='date' value='"+esc(e.date||today())+"'></div></div>"+
  (S.biz.vat?"<label class='cap'>Does the amount include VAT?</label><select id='meV'><option value='1'"+(e.vatIncl!==false?" selected":"")+">Yes (tax invoice from a VAT vendor)</option><option value='0'"+(e.vatIncl===false?" selected":"")+">No</option></select>":"")+
  "<label class='cap'>Category</label><select id='meC'>"+CATS.map(function(c){return "<option"+(c===e.cat?" selected":"")+">"+c+"</option>"}).join("")+"</select><label class='cap'>Supplier</label><input id='meS' value='"+esc(e.supplier||"")+"'><label class='cap'>Job</label><select id='meJ'><option value=''>No job (overheads)</option>"+S.jobs.map(function(j){return "<option value='"+j.id+"'"+(j.id===(e.jobId||jid)?" selected":"")+">"+esc(j.title)+"</option>"}).join("")+"</select><label class='cap'>Note (optional)</label><input id='meN' value='"+esc(e.note||"")+"'>"+
  "<div class='row' style='margin-top:14px'><button class='pri' id='meGo'>Save</button><button id='meX'>Cancel</button>"+(isNew?"":"<button class='bad' id='meDel'>Delete</button>")+"</div>");
  if(e.photo)pGet(e.photo).then(function(d){if(d)$("mePrev").innerHTML="<img src='"+d+"' style='max-width:100%;max-height:260px;border-radius:10px'>"});
- $("meCam").onclick=function(){var fi=$("fileIn");fi.value="";fi.accept="image/*";fi.setAttribute("capture","environment");fi.onchange=function(){if(!fi.files[0])return;shrink(fi.files[0],1280,0.6).then(function(d){ph=d;$("mePrev").innerHTML="<img src='"+d+"' style='max-width:100%;max-height:260px;border-radius:10px'><p class='note'>About "+Math.round(d.length*0.75/1024)+" KB</p>"})};fi.click()};
+ function pick(cam){var fi=$("fileIn");fi.value="";fi.accept="image/*";if(cam)fi.setAttribute("capture","environment");else fi.removeAttribute("capture");fi.onchange=function(){var f=fi.files[0];if(!f)return;
+  shrink(f,1280,0.6).then(function(d){ph=d;$("mePrev").innerHTML="<img src='"+d+"' style='max-width:100%;max-height:260px;border-radius:10px'>"});
+  $("meOcr").textContent="Reading the slip...";shrink(f,2000,0.9).then(readSlip).then(function(r){var got=[];
+   if(r.total){$("meA").value=r.total.toFixed(2);got.push("amount")}if(r.date){$("meD").value=r.date;got.push("date")}if(r.supplier&&!$("meS").value){$("meS").value=r.supplier;got.push("supplier")}
+   if(r.cat)$("meC").value=r.cat;if($("meV")&&r.vat!==null)$("meV").value=r.vat?"1":"0";
+   $("meOcr").innerHTML=got.length?"Filled in: "+got.join(", ")+". <b>Check the numbers against the slip before you save.</b>":"Could not read the slip clearly. Type the amount yourself (the photo is still saved).";
+  }).catch(function(){$("meOcr").textContent="Could not read the slip. Type the amount yourself (the photo is still saved)."})};fi.click()}
+ $("meCam").onclick=function(){pick(true)};$("meGal").onclick=function(){pick(false)};
  $("meX").onclick=closeModal;
  $("meGo").onclick=function(){var a=num($("meA").value);if(!(a>0)){alert("Type the amount on the slip.");return}var p=Promise.resolve();
   if(ph){var oldp=e.photo;e.photo=uid();p=pPut(e.photo,ph).then(function(){if(oldp)return pDel(oldp)})}
   p.then(function(){e.amt=a;e.date=$("meD").value||today();e.vatIncl=S.biz.vat?$("meV").value==="1":false;e.cat=$("meC").value;e.supplier=$("meS").value.trim();e.jobId=$("meJ").value;e.note=$("meN").value.trim();if(isNew){e.id=uid();S.exps.push(e)}save(true);closeModal();render()}).catch(function(){alert("Could not save the photo. Your phone storage may be full.")})};
  if(!isNew)$("meDel").onclick=function(){if(!confirm("Delete this expense?"))return;if(e.photo)pDel(e.photo);S.exps=S.exps.filter(function(x){return x.id!==e.id});save(true);closeModal();render()}}
+
+
+/* ---------- slip reader (on the phone, no internet needed after first use) ---------- */
+var ocrW=null;
+function loadScript(src){return new Promise(function(res,rej){if(window.Tesseract)return res();var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+function ocrWorker(){if(ocrW)return ocrW;var base=new URL("ocr/",location.href).href;ocrW=loadScript(base+"tesseract.min.js").then(function(){return Tesseract.createWorker("eng",1,{workerPath:base+"worker.min.js",corePath:base,langPath:base,gzip:true,cacheMethod:"write"})}).catch(function(e){ocrW=null;throw e});return ocrW}
+function readSlip(dataUrl){return ocrWorker().then(function(w){return w.recognize(dataUrl)}).then(function(r){return parseSlip(r.data.text||"")})}
+var SUPP=[["builders","Builders"],["cashbuild","Cashbuild"],["buco","BUCO"],["leroy merlin","Leroy Merlin"],["build it","Build It"],["brights","Brights"],["timber city","Timber City"],["timbercity","Timber City"],["pg bison","PG Bison"],["mica","Mica"],["chamberlain","Chamberlain"],["penny pinchers","Penny Pinchers"],["italtile","Italtile"],["ctm","CTM"],["tile africa","Tile Africa"],["voltex","Voltex"],["plumblink","Plumblink"],["engen","Engen","Fuel and transport"],["shell","Shell","Fuel and transport"],["sasol","Sasol","Fuel and transport"],["caltex","Caltex","Fuel and transport"],["astron","Astron","Fuel and transport"],["totalenergies","TotalEnergies","Fuel and transport"],["bp ","BP","Fuel and transport"]];
+function amts(line){var out=[],re=/(?:R\s?)?(\d{1,3}(?:[ ,]\d{3})+|\d+)[.,](\d{2})(?!\d)/g,m;while((m=re.exec(line))){out.push(parseFloat(m[1].replace(/[ ,]/g,"")+"."+m[2]))}return out}
+function parseSlip(t){var lines=t.split(/\n/).map(function(l){return l.trim()}).filter(Boolean),low=t.toLowerCase(),res={total:null,date:null,supplier:"",cat:"",vat:null};
+ var best=null;lines.forEach(function(l,i){var ll=l.toLowerCase();if(/total|amount due|amt due|to pay|balance due|tendered/.test(ll)&&!/sub\s?-?total|vat|tax|change|items|qty|discount|saving/.test(ll)){var a=amts(l);if(!a.length&&lines[i+1])a=amts(lines[i+1]);if(a.length){var v=Math.max.apply(null,a);if(!/tendered/.test(ll)&&(best===null||v>best))best=v}}});
+ if(best===null){var all=[];lines.forEach(function(l){if(!/change|cash|tendered|card no|tel|vat no|reg/i.test(l))all=all.concat(amts(l))});if(all.length)best=Math.max.apply(null,all)}
+ res.total=best;
+ var dm=t.match(/\b(20\d{2})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/),y,mo,d;if(dm){y=+dm[1];mo=+dm[2];d=+dm[3]}else{dm=t.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2}|\d{2})\b/);if(dm){d=+dm[1];mo=+dm[2];y=+dm[3];if(y<100)y+=2000}}
+ if(dm&&mo>=1&&mo<=12&&d>=1&&d<=31&&y>=2020&&y<=2040)res.date=y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+ for(var i=0;i<SUPP.length;i++){if(low.indexOf(SUPP[i][0])>=0){res.supplier=SUPP[i][1];res.cat=SUPP[i][2]||"Materials";break}}
+ if(!res.supplier){var f=lines.filter(function(l){return /[a-z]{3,}/i.test(l)&&!/tax invoice|invoice|receipt|slip|welcome/i.test(l)})[0];if(f)res.supplier=f.replace(/[^\w &'\-().]/g,"").trim().slice(0,40)}
+ if(/vat|tax invoice/i.test(t))res.vat=true;
+ return res}
 
 /* ---------- cost planner ---------- */
 function openEstimate(jid){try{localStorage.setItem(PLANNER_KEY,PLANNER_H)}catch(e){}var f=$("estF");if(!f.src)f.src="../index.html";$("est").style.display="flex";$("est").dataset.job=jid}
