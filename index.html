@@ -61,13 +61,13 @@ td .b{display:block;color:var(--muted);font-size:.78rem}
 </style><style id="desk">@media(min-width:1000px){
 body{padding-left:250px}
 .tabs{top:0;bottom:0;right:auto;width:250px;flex-direction:column;justify-content:flex-start;gap:6px;padding:116px 14px 20px;background:#07140d;border:0;overflow-y:auto}
-.mark{position:fixed;left:28px;top:28px;z-index:31;color:#6fcf7a;font-size:2.4rem}
+.mark{position:fixed;left:28px;top:28px;z-index:31;color:var(--accent);font-size:2.4rem}
 .mark small{color:#9db5a4}
 .tabs button{flex:none;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;font-size:.95rem;font-weight:500;border-radius:12px;background:transparent;border:1px solid transparent;color:#d6e3d9;letter-spacing:0}
-.tabs button span{display:inline-block;width:1.5em;text-align:center;font-size:1.15rem;color:#6fcf7a}
+.tabs button span{display:inline-block;width:1.5em;text-align:center;font-size:1.15rem;color:var(--accent)}
 .tabs button:hover{background:#10281a}
-.tabs button[aria-selected=true]{background:#6fcf7a;color:#07170d;border-color:#6fcf7a;font-weight:700;box-shadow:none}
-.tabs button[aria-selected=true] span{color:#07170d}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700;box-shadow:none}
+.tabs button[aria-selected=true] span{color:var(--accent-fg)}
 .app{max-width:1000px;padding:0 44px 60px}
 header.top{padding:28px 0 18px}
 table{display:table;width:100%}
@@ -126,7 +126,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       <div class="f"><label for="plans">Plans and approvals (R)</label><input id="plans" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Placeholder average. Ask your draughtsman.</div></div>
       <div class="f"><label for="fees">Professional fees (%)</label><input id="fees" type="number" inputmode="decimal" min="0" step="any"><div class="hint">Architect or engineer managing the job: usually 8 to 15%. 0 if none.</div></div>
       <div class="f"><label for="cont">Contingency (%)</label><input id="cont" type="number" inputmode="decimal" min="0" step="any"><div class="hint">15 to 20% is common.</div></div>
-      <div class="f"><label for="vat">Add VAT on top?</label><select id="vat"><option>No</option><option>Yes</option></select><div class="hint">Choose Yes only if your builder quotes excluding VAT.</div></div>
+      <div class="f"><label for="vat">Show prices excluding VAT?</label><select id="vat"><option>No</option><option>Yes</option></select><div class="hint">All rates already include 15% VAT. Choose Yes to see every price without VAT (for example to compare with quotes that exclude VAT).</div></div>
     </div>
   </div>
   <div class="bar"><button class="pri" type="button" data-go="estimate">See the estimate</button></div>
@@ -365,7 +365,7 @@ function calc(p){
  var fit=bathFit+kitFit+renoBath+renoKit+roof;
  var bld=newBuild+fit;
  var cont=bld*num(p.cont)/100,fees=bld*num(p.fees)/100,plans=num(p.plans);
- var vat=p.vat==="Yes"?(bld+cont+fees)*rt.vat:0;
+ var vat=p.vat==="Yes"?-(bld+cont+fees)*rt.vat/(1+rt.vat):0;
  var total=bld+cont+plans+fees+vat;
  return {area:area,els:els,newBuild:newBuild,bathFit:bathFit,kitFit:kitFit,renoBath:renoBath,renoKit:renoKit,roof:roof,fit:fit,bld:bld,cont:cont,fees:fees,plans:plans,vat:vat,total:total,low:Math.round(total*0.9/1000)*1000,high:Math.round(total*1.25/1000)*1000,perM2:area>0?(newBuild+bathFit+kitFit)/area:null,f:f,renoBathRate:renoBathRate,renoKitRate:renoKitRate,m2:m2}
 }
@@ -385,7 +385,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 var SJ_DEFAULT={paintM2:50,paintWhere:"Interior",paintPrep:"Normal",paintCoats:2,paintQ:"Standard",tileM2:0,tileWhere:"Floor",tileQ:"Standard",tileLevel:"No",floorM2:0,floorQ:"Standard",plasterM2:0,plasterType:"Plaster",ceilM2:0,ceilQ:"Standard",roofM2:0,bathN:0,bathQ:"Standard",kitN:0,kitQ:"Standard",geyN:0,geyQ:"Standard",doorN:0,doorQ:"Standard",winN:0,winQ:"Standard",fenceN:0,fenceQ:"Standard",pavN:0,pavQ:"Standard",corN:0,corQ:"Standard"};
 function SJ(p){if(!p.sj)p.sj={};for(var k in SJ_DEFAULT){if(p.sj[k]===undefined)p.sj[k]=SJ_DEFAULT[k]}return p.sj}
 function calcSJ(p){
- var s=SJ(p),r=store.rates.sj,f=factor(p),k=f*(p.vat==="Yes"?1+store.rates.vat:1),J={},tot=0;
+ var s=SJ(p),r=store.rates.sj,f=factor(p),k=f*(p.vat==="Yes"?1/(1+store.rates.vat):1),J={},tot=0;
  function job(key,lines){var t=0;lines=lines.map(function(l){var a=l[2]*k;t+=a;return [l[0],l[1],a]});J[key]={amt:t,lines:lines};tot+=t}
  var a=num(s.paintM2),ext=s.paintWhere==="Exterior",co=num(s.paintCoats),cov=ext?r.paint.covExt:r.paint.covInt,litres=a*co/cov,ppl=r.paint.price[s.paintQ]*(ext?r.paint.extMult:1);
  job("paint",[["Painter labour",a+" m² x "+co+" coats x "+R(ext?r.paint.labExt:r.paint.labInt),a*co*(ext?r.paint.labExt:r.paint.labInt)],["Prep ("+s.paintPrep.toLowerCase()+")",a+" m² x "+R(r.paint.prep[s.paintPrep]),a*r.paint.prep[s.paintPrep]],["Paint",(Math.ceil(litres-1e-9))+" litres at about "+R(ppl)+" per litre",litres*ppl],["Masking, rollers and sundries",a+" m² x "+R(r.paint.sundries),a*r.paint.sundries]]);
@@ -417,7 +417,7 @@ function sjRows(key,c,sizeKey){
 }
 function renderJobs(){
  var p=P(),c=calcSJ(p),s=SJ(p);
- var h="<div class=\"stat\"><span>All the jobs below together</span><b style=\"color:var(--accent);font-size:1.15rem\">"+R(c.total)+"</b></div><div class=\"stat\"><span>Likely range</span><b>"+R(c.low)+" to "+R(c.high)+"</b></div><p class=\"note\">"+esc(p.loc)+" (factor "+c.f+")"+(c.vat?", VAT added":", rates include VAT")+". Change these on the Project tab.</p>";
+ var h="<div class=\"stat\"><span>All the jobs below together</span><b style=\"color:var(--accent);font-size:1.15rem\">"+R(c.total)+"</b></div><div class=\"stat\"><span>Likely range</span><b>"+R(c.low)+" to "+R(c.high)+"</b></div><p class=\"note\">"+esc(p.loc)+" (factor "+c.f+")"+(c.vat?", prices shown excluding VAT":", prices include VAT")+". Change these on the Project tab.</p>";
  $("sjHead").innerHTML=h;
  $("sjo_paint").innerHTML=sjRows("paint",c,"paintM2");$("sjo_tile").innerHTML=sjRows("tile",c,"tileM2");$("sjo_floor").innerHTML=sjRows("floor",c,"floorM2");$("sjo_plaster").innerHTML=sjRows("plaster",c,"plasterM2");$("sjo_ceil").innerHTML=sjRows("ceil",c,"ceilM2");$("sjo_roof").innerHTML=sjRows("roof",c,"roofM2");$("sjo_bath").innerHTML=sjRows("bath",c,"bathN");$("sjo_kit").innerHTML=sjRows("kit",c,"kitN");$("sjo_gey").innerHTML=sjRows("gey",c,"geyN");$("sjo_door").innerHTML=sjRows("door",c,"doorN");$("sjo_win").innerHTML=sjRows("win",c,"winN");$("sjo_fence").innerHTML=sjRows("fence",c,"fenceN");$("sjo_pav").innerHTML=sjRows("pav",c,"pavN");$("sjo_cor").innerHTML=sjRows("cor",c,"corN")
 }
@@ -447,7 +447,7 @@ function renderAll(){
  h+=row("Contingency allowance",num(p.cont)+"% of building cost",R(c.cont));
  h+=row("Plans and municipal approvals","From your project",R(c.plans));
  h+=row("Professional fees",num(p.fees)+"% of building cost",R(c.fees));
- h+=row("VAT (only if switched on)","Prices assumed to include VAT",R(c.vat));
+ h+=row("VAT adjustment",p.vat==="Yes"?"Less VAT: prices shown excluding VAT":"Prices include 15% VAT",R(c.vat));
  h+=row("ESTIMATED TOTAL","Most likely figure",R(c.total),"tot");
  h+=row("Low end of range (-10%)","",R(c.low));
  h+=row("High end of range (+25%)","",R(c.high));
@@ -466,7 +466,7 @@ function renderAll(){
  b.sc.forEach(function(s){bo+="<tr><td>"+s.name+"<span class=\"b\">"+s.rate.toFixed(2)+"%</span></td><td class=\"n\">"+R(s.pay)+"</td><td class=\"n\">"+(Math.abs(s.diff)<0.5?"-":(s.diff>0?"+":"-")+R(Math.abs(s.diff)))+"</td></tr>"});
  bo+="</tbody></table><p class=\"note\">Illustration only. Not a loan offer or financial advice. Banks may lend differently for renovations and extensions. Fees, insurance and initiation costs are not included.</p>";
  $("bondOut").innerHTML=bo;
- var vm=p.vat==="Yes"?1+num(store.rates.vat):1;var sum=p.stages.reduce(function(s,x){return s+num(x)},0),sh="<table><thead><tr><th>Stage</th><th class=\"n\">%</th><th class=\"n\">Amount</th></tr></thead><tbody>";
+ var vm=p.vat==="Yes"?1/(1+num(store.rates.vat)):1;var sum=p.stages.reduce(function(s,x){return s+num(x)},0),sh="<table><thead><tr><th>Stage</th><th class=\"n\">%</th><th class=\"n\">Amount</th></tr></thead><tbody>";
  STAGES.forEach(function(s,i){sh+="<tr><td>"+s[0]+"<span class=\"b\">Paid when: "+s[2]+"</span></td><td class=\"n\"><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"any\" data-stage=\""+i+"\" value=\""+(+num(p.stages[i]).toFixed(2))+"\" style=\"width:76px;text-align:right\"></td><td class=\"n\">"+R(c.bld*vm*num(p.stages[i])/100)+"</td></tr>"});
  sh+="<tr class=\"sub\"><td>Total</td><td class=\"n\"><span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span></td><td class=\"n\">"+R(c.bld*vm*sum/100)+"</td></tr></tbody></table>";
  sh+=Math.abs(sum-100)<0.01?"":"<p class=\"note\" style=\"color:var(--bad)\">Check: stages must add up to 100%.</p>";
@@ -477,7 +477,7 @@ function renderAll(){
 }
 function updateStageTotals(c,sum){
  var rows=document.querySelectorAll("#stageTable tbody tr");
- var vm=P().vat==="Yes"?1+num(store.rates.vat):1;for(var i=0;i<STAGES.length;i++){rows[i].children[2].textContent=R(c.bld*vm*num(P().stages[i])/100)}
+ var vm=P().vat==="Yes"?1/(1+num(store.rates.vat)):1;for(var i=0;i<STAGES.length;i++){rows[i].children[2].textContent=R(c.bld*vm*num(P().stages[i])/100)}
  var t=rows[STAGES.length];t.children[1].innerHTML="<span class=\"pill "+(Math.abs(sum-100)<0.01?"ok":"bad")+"\">"+(+sum.toFixed(2))+"%</span>";t.children[2].textContent=R(c.bld*vm*sum/100)
 }
 function renderQuotes(){
@@ -498,7 +498,7 @@ function renderQuotes(){
 function renderQuoteOut(c){
  var p=P(),yes=[0,0,0];
  for(var i=0;i<QUOTE_Q.length;i++){var a=p.qAns[i]||[];for(var j=0;j<3;j++){if(a[j]==="Yes")yes[j]++}}
- var h="<table><thead><tr><th></th><th class=\"n\">A</th><th class=\"n\">B</th><th class=\"n\">C</th></tr></thead><tbody><tr><td>Number of Yes answers (of "+QUOTE_Q.length+")</td>"+yes.map(function(y){return "<td class=\"n\"><b>"+y+"</b></td>"}).join("")+"</tr><tr><td>Difference from your estimate</td>"+[0,1,2].map(function(j){var v=p.qTot[j];if(v===""||v===null||v===undefined)return "<td class=\"n\">-</td>";var d=num(v)-c.total;return "<td class=\"n\">"+(d>=0?"+":"-")+R(Math.abs(d))+"</td>"}).join("")+"</tr></tbody></table><p class=\"note\">A quote far below the estimate with fewer Yes answers usually means items are missing, not a bargain.</p>";
+ var h="<table><thead><tr><th></th><th class=\"n\">A</th><th class=\"n\">B</th><th class=\"n\">C</th></tr></thead><tbody><tr><td>Number of Yes answers (of "+QUOTE_Q.length+")</td>"+yes.map(function(y){return "<td class=\"n\"><b>"+y+"</b></td>"}).join("")+"</tr><tr><td>Difference from your estimate</td>"+[0,1,2].map(function(j){var v=p.qTot[j];if(v===""||v===null||v===undefined)return "<td class=\"n\">-</td>";var d=num(v)-c.bld*(p.vat==="Yes"?1/(1+num(store.rates.vat)):1);return "<td class=\"n\">"+(d>=0?"+":"-")+R(Math.abs(d))+"</td>"}).join("")+"</tr></tbody></table><p class=\"note\">Compared with the building cost only (contingency, plans and fees left out, as builders do not quote them). A quote far below the estimate with fewer Yes answers usually means items are missing, not a bargain.</p>";
  $("quoteOut").innerHTML=h
 }
 function renderExtras(){
