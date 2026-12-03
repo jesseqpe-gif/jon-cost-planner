@@ -5,32 +5,32 @@
 @font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:#04110a;font-family:"SG",sans-serif;color:#F3F7F4}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#04110a;font-family:"Inter",sans-serif;color:#F3F7F4}
 #bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 20%,#0d3a24 0%,#06190f 55%,#030c07 100%)}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
-.logo{position:absolute;left:80px;top:60px;font-weight:700;font-size:40px;letter-spacing:1px}
-.logo small{display:block;font-size:13px;letter-spacing:4px;font-weight:600;opacity:.75;margin-top:2px}
+.logo{position:absolute;left:80px;top:60px;display:flex;align-items:baseline;gap:22px}
+.logo b{font-weight:800;color:#6CCF7A;font-size:56px;letter-spacing:-1px}.logo span{font-weight:400;color:#DDE3E6;font-size:22px;letter-spacing:9px}
 .s{position:absolute;inset:0;opacity:0}
-.k{color:#a9dcb3;position:absolute;left:140px;width:900px;text-align:left;font-size:24px;letter-spacing:5px;font-weight:600;}
+.k{color:#6CCF7A;position:absolute;left:140px;width:900px;text-align:left;font-size:24px;letter-spacing:5px;font-weight:600;}
 .t{position:absolute;left:140px;width:980px;text-align:left;font-weight:700;font-size:104px;line-height:1.04}
-.g{color:#6fcf7a}.a{color:#F5B13D}
+.g{color:#6CCF7A}.a{color:#F5B13D}
 .card{position:absolute;left:1120px;width:640px;height:96px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:30px}
 .card b{font-size:38px}
 .pill{position:absolute;padding:16px 34px;border-radius:50px;font-weight:700;font-size:32px;white-space:nowrap}
 .phone{position:absolute;width:390px;height:845px;border-radius:56px;padding:12px;background:#0b0f0d;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .phone img{width:366px;height:821px;border-radius:44px;object-fit:cover;object-position:top;display:block}
 .tag{position:absolute;padding:16px 26px;border-radius:18px;font-weight:700;font-size:32px;background:#F5B13D;color:#1a1a1a;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.tag.gr{background:#6fcf7a;color:#07170d}
+.tag.gr{background:#6CCF7A;color:#07170d}
 .feat{position:absolute;left:1120px;width:640px;height:150px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:24px 30px}
 .feat b{display:block;font-size:44px}.feat span{font-size:27px;opacity:.75}
 .big{position:absolute;left:140px;width:980px;text-align:left;font-weight:700;font-size:300px;line-height:1}
-.jon{background:color:#6fcf7a}
+.jon{background:color:#6CCF7A}
 .foot{position:absolute;left:140px;right:140px;bottom:50px;text-align:center;font-size:22px;opacity:.6}
 </style></head><body>
 <div id="bg"></div>
 <div class="blob" id="b1" style="width:800px;height:800px;background:#1f8f55;left:-100px;top:100px"></div>
 <div class="blob" id="b2" style="width:700px;height:700px;background:#c98a1e;right:-100px;bottom:-100px;opacity:.25"></div>
-<div class="logo">JON<small>DEVELOPMENTS</small></div>
+<div class="logo"><b>JON</b><span>DEVELOPMENTS</span></div>
 
 <div class="s" id="s1">
  <div class="k" style="top:330px">BUILDING IN SOUTH AFRICA</div>
@@ -84,10 +84,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#04110a;font-fam
  <div class="pill" style="left:50%;transform:translateX(-50%);top:750px;border:1px solid #5fd48a;color:#5fd48a">Launch price until 31 December</div>
 </div>
 <div class="s" id="s9">
- <div class="big jon" id="s9n" style="left:0;width:1920px;text-align:center;top:160px;font-size:280px">JON</div>
+ <div class="big" id="s9n" style="left:0;width:1920px;text-align:center;top:160px;font-size:280px;display:flex;justify-content:center;align-items:baseline;gap:40px"><b style="color:#6CCF7A;font-weight:800;letter-spacing:-4px">JON</b><span style="font-size:46px;font-weight:400;color:#DDE3E6;letter-spacing:16px">DEVELOPMENTS</span></div>
  <div class="k" style="left:0;width:1920px;text-align:center;top:500px;font-size:28px">COST PLANNER</div>
  <div class="t" style="left:0;width:1920px;text-align:center;top:570px;font-size:64px;font-weight:700">Know your build cost <span class="g">first.</span></div>
- <div class="pill" id="s9p" style="left:50%;transform:translateX(-50%);top:700px;background:#6fcf7a;color:#07170d">Scan to get it</div>
+ <div class="pill" id="s9p" style="left:50%;transform:translateX(-50%);top:700px;background:#6CCF7A;color:#07170d">Scan to get it</div>
  <img id="s9q" src="shots/qr-planner.png" style="position:absolute;left:1560px;top:640px;width:240px;height:240px;border-radius:16px">
  <div class="foot">Indicative estimates. Building costs and rates change, so type in your own.</div>
 </div>
