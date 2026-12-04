@@ -74,11 +74,10 @@ table{display:table;width:100%}
 .panel{padding:24px}
 }</style>
 </head>
-<body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div id="gateName" style="font:700 2rem/1.1 system-ui;color:var(--accent);margin-bottom:6px">Cost Planner</div><div style="color:var(--muted);margin-bottom:18px">Paste the licence key from your Gumroad download page or receipt email. You only do this once on each phone or computer.</div><input id="gc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:600 1rem system-ui">Open</button><div id="ge" style="color:var(--bad);margin-top:10px;min-height:1.2em"></div></form></div>
+<body><div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);display:none;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif"><form id="gf" style="max-width:340px;width:100%;text-align:center"><div id="gateName" style="font:700 2rem/1.1 system-ui;color:var(--accent);margin-bottom:6px">Cost Planner</div><div style="color:var(--muted);margin-bottom:18px">Paste the licence key from your Gumroad download page or receipt email. Your key works on one device only.</div><input id="gc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:600 1rem system-ui">Open</button><div id="ge" style="color:var(--bad);margin-top:10px;min-height:1.2em"></div></form></div>
 <script>(function(){
-/* Licence: each buyer gets their own Gumroad licence key. Checked once online, then works offline.
-   jon.planner.access=H is still accepted: the Contractor App sets it when it opens the planner. */
-var H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3",K="jon.planner.access",L="jon.planner.licence",PID="-Vi67GSR-CZaSxVzinrMMw==",MAXDEV=5;
+/* Licence: each buyer gets their own Gumroad licence key, valid on ONE device. Checked once online, then works offline. */
+var L="jon.planner.licence",PID="-Vi67GSR-CZaSxVzinrMMw==",MAXDEV=1;try{localStorage.removeItem("jon.planner.access")}catch(e){}
 var g=document.getElementById("gate"),ge=document.getElementById("ge"),gc=document.getElementById("gc"),btn=document.querySelector("#gf button");
 function ok(){g.style.display="none"}
 function lock(msg){try{localStorage.removeItem(L)}catch(e){}g.style.display="flex";if(msg)ge.textContent=msg}
@@ -90,16 +89,15 @@ function activate(key){key=norm(key);if(!key){ge.textContent="Paste your licence
  ge.textContent="Checking your key...";btn.disabled=true;
  verify(key,true).then(function(d){btn.disabled=false;
   if(bad(d)){ge.textContent=(d&&d.purchase&&(d.purchase.refunded||d.purchase.chargebacked))?"This purchase was refunded, so the key no longer works.":"That key is not right. Copy it from your Gumroad download page or receipt email.";return}
-  if(d.uses>MAXDEV){ge.textContent="This key is already in use on "+MAXDEV+" devices. Reply to your receipt email if you need help.";return}
+  if(d.uses>MAXDEV){ge.textContent="This key is already activated on another device. Each purchase works on one device. Reply to your receipt email if you changed phones.";return}
   try{localStorage.setItem(L,JSON.stringify({k:key,t:Date.now()}))}catch(e){}ge.textContent="";ok();try{history.replaceState(null,"",location.pathname)}catch(e){}
  }).catch(function(){btn.disabled=false;ge.textContent="Could not reach the licence check. Check your internet and try again."})}
-var lic=null,acc=null;try{lic=JSON.parse(localStorage.getItem(L)||"null");acc=localStorage.getItem(K)}catch(e){}
+var lic=null;try{lic=JSON.parse(localStorage.getItem(L)||"null")}catch(e){}
 document.getElementById("gf").addEventListener("submit",function(e){e.preventDefault();activate(gc.value)});
 if(lic&&lic.k){ok();
  /* quiet re-check when online: lock only if Gumroad says the key is gone or refunded, never on a network error */
  if(navigator.onLine)verify(lic.k,false).then(function(d){if(bad(d))lock("Your licence is no longer active. Reply to your receipt email if you think this is wrong.");else{try{localStorage.setItem(L,JSON.stringify({k:lic.k,t:Date.now()}))}catch(e){}}}).catch(function(){});
-}else if(acc===H){ok()}
-else{g.style.display="flex";var hc=norm((location.hash||"").replace("#",""));if(/^[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}$/.test(hc)){gc.value=hc;activate(hc)}}
+}else{g.style.display="flex";var hc=norm((location.hash||"").replace("#",""));if(/^[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}$/.test(hc)){gc.value=hc;activate(hc)}}
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();</script>
 <div class="app" id="app">
 <header class="top">
