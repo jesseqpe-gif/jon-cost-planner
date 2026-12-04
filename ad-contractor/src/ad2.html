@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"SG";src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#141317;font-family:"Inter",system-ui,sans-serif;color:#F3F7F4}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 20%,#2b2621 0%,#19181E 55%,#0d0c10 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+.logo{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:12px}
+.logo b{font-weight:800;color:#E67823;font-size:34px;letter-spacing:-1px}
+.logo span{font-weight:600;color:#fff;font-size:22px;line-height:1.1}.logo small{display:block;font-size:10px;font-weight:400;color:#C9CDD3;letter-spacing:1px;margin-top:3px}
+.s{position:absolute;inset:0;opacity:0}
+.k{position:absolute;color:#E67823;text-align:center;font-size:22px;letter-spacing:6px;font-weight:700}
+.t{position:absolute;text-align:center;font-weight:700;font-size:64px;line-height:1.05}
+.g{color:#E67823}
+.pill{position:absolute;padding:14px 28px;border-radius:40px;font-weight:700;font-size:26px;white-space:nowrap;background:#E67823;color:#1b1206;transform:translateX(-50%)}
+.phone{position:absolute;width:300px;height:650px;border-radius:44px;background:#0c0c0e;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.phone img{width:280px;height:630px;border-radius:34px;object-fit:cover;object-position:top;display:block}
+.big{position:absolute;text-align:center;font-weight:800;line-height:1;color:#E67823}
+.old{position:absolute;text-align:center;font-weight:700;font-size:40px;color:#9aa0a6}
+.old s{text-decoration-thickness:4px;text-decoration-color:#E67823}
+.foot{position:absolute;text-align:center;font-size:16px;opacity:.6}
+/* sample invoice */
+.inv{position:absolute;background:#fff;color:#222;border-radius:14px;padding:28px 30px;box-shadow:0 30px 80px rgba(0,0,0,.55);font-size:15px}
+.inv .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.inv .jl{display:flex;align-items:baseline;gap:8px}.inv .jl b{font-size:34px;font-weight:800;color:#6CCF7A;letter-spacing:-1px}.inv .jl span{font-size:12px;letter-spacing:5px;color:#8a9096}
+.inv .co{font-size:12px;color:#555;line-height:1.5;margin-top:6px}
+.inv .ti{text-align:right}.inv .ti b{display:block;font-size:22px;letter-spacing:1px}.inv .ti span{font-size:12px;color:#666}
+.inv table{width:100%;border-collapse:collapse;margin-top:22px}.inv td,.inv th{padding:9px 4px;border-bottom:1px solid #e5e5e5;text-align:left;font-size:13px}.inv th{font-size:11px;color:#777;letter-spacing:1px}
+.inv td:last-child,.inv th:last-child{text-align:right}
+.inv .tot{display:flex;justify-content:space-between;margin-top:16px;font-size:20px;font-weight:800}
+.inv .bank{margin-top:14px;font-size:11px;color:#666;line-height:1.5}
+.hl{position:absolute;border:4px solid #E67823;border-radius:12px;opacity:0;box-shadow:0 0 0 6px rgba(230,120,35,.25)}
+
+/* ---------- tall 720x1280 ---------- */
+body.tall .t{left:40px;right:40px}
+body.tall .k,body.tall .big,body.tall .old,body.tall .foot{left:0;right:0}
+body.tall #aT{top:430px;font-size:72px}
+body.tall #aK{top:380px}
+body.tall .cap{top:150px;font-size:58px}
+body.tall #inv{left:80px;top:390px;width:560px;height:600px}
+body.tall .ph{left:210px;top:380px}
+body.tall #e1{top:420px;font-size:80px}body.tall #e2{top:620px;font-size:80px}
+body.tall #fK{top:250px}body.tall #fB{top:300px;font-size:190px}body.tall #fO{top:510px}
+body.tall #fT{top:610px;font-size:44px}body.tall #fP{left:50%;top:790px}body.tall #fF{left:60px;right:60px;bottom:50px}
+
+/* ---------- wide 1280x720 ---------- */
+body.wide .t{left:70px;width:600px;text-align:left}
+body.wide .k,body.wide .big,body.wide .old{left:70px;width:600px;text-align:left}
+body.wide #aT{left:0;width:1280px;text-align:center;top:270px;font-size:84px}
+body.wide #aK{left:0;width:1280px;text-align:center;top:220px}
+body.wide .cap{top:250px;font-size:64px}
+body.wide #inv{left:720px;top:70px;width:500px;height:590px}
+body.wide .ph{left:820px;top:40px;transform:scale(.98)}
+body.wide #e1{left:0;width:1280px;text-align:center;top:200px;font-size:90px}body.wide #e2{left:0;width:1280px;text-align:center;top:370px;font-size:90px}
+body.wide #fK{top:140px}body.wide #fB{top:185px;font-size:170px}body.wide #fO{top:375px}
+body.wide #fT{top:450px;font-size:36px}body.wide #fP{left:370px;top:560px}body.wide #fF{left:60px;right:60px;bottom:24px}
+body.wide #fPh{left:860px;top:35px}
+body.tall #fPh{display:none}
+</style></head><body>
+<div id="bg"></div>
+<div class="blob" id="b1" style="width:520px;height:520px;background:#E67823;left:-120px;top:200px"></div>
+<div class="blob" id="b2" style="width:460px;height:460px;background:#c98a1e;right:-160px;bottom:120px;opacity:.25"></div>
+<div class="logo" id="lg"><b>JON</b><span>CONSTRUCTION<small>RESIDENTIAL BUILDER · HELDERBERG</small></span></div>
+
+<div class="s" id="sA">
+ <div class="k" id="aK">JON CONSTRUCTION</div>
+ <div class="t" id="aT">The<br><span class="g">Contractor App</span></div>
+</div>
+
+<div class="s" id="sB">
+ <div class="t cap" id="b_1">Your logo.</div>
+ <div class="t cap" id="b_2">Your company<br>details.</div>
+ <div class="t cap" id="b_3">On every quote<br><span class="g">and invoice.</span></div>
+ <div class="inv" id="inv">
+  <div class="hd"><div><div class="jl"><b>JON</b><span>DEVELOPMENTS</span></div>
+   <div class="co" id="co">Somerset West · 082 000 0000<br>info@yourcompany.co.za · VAT 4000000000</div></div>
+   <div class="ti"><b>TAX INVOICE</b><span>INV-0012 · 3 Dec 2026</span></div></div>
+  <div class="co" style="margin-top:16px"><b style="color:#222">Bill to:</b> M. Jacobs · Bathroom renovation, Strand</div>
+  <table><tr><th>DESCRIPTION</th><th>QTY</th><th>AMOUNT</th></tr>
+   <tr><td>Deposit 50% (Quote Q-0007)</td><td>1</td><td>R 23 860</td></tr>
+   <tr><td>Wall and floor tiling</td><td>22 m²</td><td>R 8 360</td></tr>
+   <tr><td>Plumbing: shower, basin, WC</td><td>1</td><td>R 9 800</td></tr></table>
+  <div class="co" style="margin-top:12px;text-align:right">Subtotal R 42 020 · VAT 15% R 6 303</div>
+  <div class="tot"><span>TOTAL</span><span>R 48 323</span></div>
+  <div class="bank">Banking details: Your Bank · Acc 0000000000 · Ref INV-0012<br>Payment due by 10 Dec 2026. Sample invoice.</div>
+ </div>
+ <div class="hl" id="hl"></div>
+</div>
+
+<div class="s" id="sC">
+ <div class="t cap" id="c_1">Instant<br><span class="g">quotes.</span></div>
+ <div class="t cap" id="c_2">One-tap<br><span class="g">invoices.</span></div>
+ <div class="t cap" id="c_3">Send by<br><span class="g">WhatsApp or email.</span></div>
+ <div class="phone ph" id="cP"><img src="shots/job.png"></div>
+</div>
+
+<div class="s" id="sD">
+ <div class="t cap" id="d_1">Record your<br><span class="g">payments.</span></div>
+ <div class="t cap" id="d_2">Photo your<br><span class="g">slips.</span></div>
+ <div class="t cap" id="d_3">See who<br><span class="g">owes you.</span></div>
+ <div class="phone ph" id="dP1"><img src="shots/exps.png"></div>
+ <div class="phone ph" id="dP2"><img src="shots/home.png"></div>
+</div>
+
+<div class="s" id="sE">
+ <div class="t" id="e1">Works <span class="g">offline.</span></div>
+ <div class="t" id="e2">No monthly <span class="g">fees.</span></div>
+</div>
+
+<div class="s" id="sF">
+ <div class="k" id="fK">SPECIAL</div>
+ <div class="big" id="fB">R349</div>
+ <div class="old" id="fO">down from <s>R399</s></div>
+ <div class="t" id="fT">Includes all the<br><span class="g">contractor documents.</span></div>
+ <div class="pill" id="fP" style="transform:translateX(-50%)">Get it on Gumroad · link in bio</div>
+ <div class="phone" id="fPh"><img src="shots/home.png"></div>
+ <div class="foot" id="fF">Sample data shown. Once-off price, no subscription.</div>
+</div>
+<script>
+const W=innerWidth>innerHeight;document.body.className=W?'wide':'tall';
+const O=0.3; // voice starts 0.3 s into the video
+const S=[['sA',0,3.35],['sB',3.35,7.8],['sC',7.8,11.8],['sD',11.8,17.65],['sE',17.65,20.3],['sF',20.3,40]].map(x=>[x[0],x[1]+(x[1]?O:0),x[2]+O]);
+// captions that replace each other: [id, start, end] (voice times)
+const C=[['b_1',3.1,3.98],['b_2',3.98,5.55],['b_3',5.55,7.53],['c_1',7.53,8.77],['c_2',8.77,10.03],['c_3',10.03,11.52],['d_1',11.52,13.48],['d_2',13.48,15.79],['d_3',15.79,17.4]];
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function rise(id,t,start,dur=.4,dist=30){const e=document.getElementById(id);if(!e)return;const p=ease((t-start-O)/dur);e.style.opacity=p;const base=e.dataset.tf!==undefined?e.dataset.tf:(e.dataset.tf=e.style.transform||'');e.style.transform=base+' translateY('+((1-p)*dist)+'px)';return p}
+function cap(id,t,a,b){const e=document.getElementById(id);const ta=t-O;let o=Math.min(1,(ta-a)/.18,(b-ta)/.12);o=Math.max(0,o);e.style.opacity=o;e.style.transform='translateY('+((1-Math.min(1,Math.max(0,(ta-a)/.25)))*24)+'px)'}
+function box(t){ // highlight on the invoice: logo, then company details, then whole sheet
+ const hl=document.getElementById('hl'),inv=document.getElementById('inv'),ta=t-O;
+ const ir=inv.getBoundingClientRect();let r=null;
+ if(ta>=3.15&&ta<3.98){const l=inv.querySelector('.jl').getBoundingClientRect();r=l}
+ else if(ta>=3.98&&ta<5.55){r=document.getElementById('co').getBoundingClientRect()}
+ else if(ta>=5.55&&ta<7.5){r=ir}
+ if(!r){hl.style.opacity=0;return}
+ hl.style.opacity=1;hl.style.left=(r.left-10)+'px';hl.style.top=(r.top-8)+'px';hl.style.width=(r.width+20)+'px';hl.style.height=(r.height+16)+'px'}
+window.render=function(t){
+ for(const [id,a,b] of S){const e=document.getElementById(id);let o=0;if(t>=a&&t<b){o=Math.min(1,(t-a)/.22,(b-t)/.22);if(id==='sF')o=Math.min(1,(t-a)/.3)}e.style.opacity=Math.max(0,o)}
+ for(const [id,a,b] of C)cap(id,t,a,b);
+ rise('aK',t,-0.2);rise('aT',t,1.4,.5,40);
+ rise('inv',t,3.1,.5,80);box(t);
+ rise('cP',t,7.6,.5,100);
+ const p1=document.getElementById('dP1'),p2=document.getElementById('dP2'),ta=t-O;rise('dP1',t,11.6,.5,100);
+ if(ta>=15.6){p1.style.opacity=Math.max(0,1-(ta-15.6)/.25);p2.style.opacity=Math.min(1,(ta-15.6)/.25)}else p2.style.opacity=0;
+ rise('e1',t,17.4);rise('e2',t,18.55);
+ rise('fK',t,20.05);rise('fB',t,20.9,.5,20);rise('fO',t,22.6);rise('fT',t,25.04);rise('fP',t,26.6);rise('fPh',t,20.4,.6,0);rise('fF',t,27.0,.4,0);
+ document.getElementById('b1').style.transform='translate('+(Math.sin(t*.5)*60)+'px,'+(Math.cos(t*.4)*80)+'px)';
+ document.getElementById('b2').style.transform='translate('+(Math.cos(t*.45)*-60)+'px,'+(Math.sin(t*.35)*60)+'px)';
+};
+render(0);
+</script></body></html>
