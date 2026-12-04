@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Saving file</title></head><body style="font-family:sans-serif;padding:40px">Waiting for file…
+<script>
+window.addEventListener('message',e=>{
+  if(!e.data||!e.data.b64)return;
+  const bin=atob(e.data.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:e.data.type||'application/octet-stream'}));a.download=e.data.name||'file.bin';document.body.appendChild(a);a.click();
+  document.body.textContent='Saved '+(e.data.name||'')+' ('+u.length+' bytes)';
+});
+if(window.opener)window.opener.postMessage('recv-ready','*');
+</script></body></html>
