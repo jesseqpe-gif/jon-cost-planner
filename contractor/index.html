@@ -75,10 +75,10 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <body>
 <div class="gate" id="gate"><form class="box panel" id="gf">
   <h2>Contractor App</h2>
-  <p class="note">Type the access code from your download.</p>
-  <label class="cap" for="gc">Access code</label><input id="gc" autocomplete="off" autocapitalize="characters">
+  <p class="note">Paste the licence key from your Gumroad receipt email. You only do this once; after that the app works offline.</p>
+  <label class="cap" for="gc">Licence key</label><input id="gc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
   <p class="note" id="ge" style="color:var(--bad)"></p>
-  <button class="pri" style="margin-top:10px;width:100%">Open</button>
+  <button class="pri" id="gb" style="margin-top:10px;width:100%">Activate</button>
 </form></div>
 
 <div class="gate" id="inapp" style="z-index:95"><div class="box panel">
@@ -112,7 +112,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script>
 (function(){
 "use strict";
-var KEY="contractor.app.v1",ACC="contractor.app.access",OLDKEY="jonc.app.v1",OLDACC="jonc.app.access",H="a3786c252f781f793116fb6895b024e1c49e4861ad7d4a05141f4aa63fcd3a9c";
+var LICENCE_CHECK_URL="https://contractor-licence.jesse-qpe.workers.dev/";/* Cloudflare Worker that checks the key with Gumroad (Gumroad blocks direct calls from a browser) */
+var KEY="contractor.app.v1",ACC="contractor.app.access",LIC="contractor.app.licence",OLDKEY="jonc.app.v1",OLDACC="jonc.app.access",H="a3786c252f781f793116fb6895b024e1c49e4861ad7d4a05141f4aa63fcd3a9c";
 var PLANNER_KEY="jon.planner.access",PLANNER_H="c6d2e26e2320154905ebf8b7e8e056a78ce2e31cd0857a04b675fd52e286f4f3";
 var VAT=0.15;
 var CATS=["Materials","Labour","Subcontractor","Plant and tool hire","Fuel and transport","Rubble removal","Other"];
@@ -418,11 +419,23 @@ function start(){load();render();if(navigator.storage&&navigator.storage.persist
  var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua),standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
  if(ios&&!standalone)$("iosBanner").classList.remove("hide");
  if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua)){$("inapp").style.display="flex";$("inappGo").onclick=function(){$("inapp").style.display="none"}}}
-var g=$("gate"),saved=null;try{saved=localStorage.getItem(ACC)||localStorage.getItem(OLDACC)}catch(e){}
+var g=$("gate"),saved=null,savedLic=null;try{saved=localStorage.getItem(ACC)||localStorage.getItem(OLDACC);savedLic=localStorage.getItem(LIC)}catch(e){}
 var hc=(location.hash||"").replace("#","").trim().toUpperCase();
-function unlock(){try{localStorage.setItem(ACC,H);localStorage.setItem(PLANNER_KEY,PLANNER_H)}catch(e){}g.style.display="none";start()}
-if(saved===H){start()}else if(hc){sha(hc).then(function(h){if(h===H){try{history.replaceState(null,"",location.pathname)}catch(e){}unlock()}else{g.style.display="flex"}})}else g.style.display="flex";
-$("gf").addEventListener("submit",function(e){e.preventDefault();sha($("gc").value.trim().toUpperCase()).then(function(h){if(h===H)unlock();else $("ge").textContent="That code is not right. Check your download email."})});
+function unlock(k){try{if(k)localStorage.setItem(LIC,k);localStorage.setItem(ACC,H);localStorage.setItem(PLANNER_KEY,PLANNER_H)}catch(e){}try{history.replaceState(null,"",location.pathname)}catch(e){}g.style.display="none";start()}
+/* Licence key: checked ONCE online (through our Cloudflare Worker -> Gumroad), then remembered on this phone */
+function checkKey(k){
+ if(navigator.onLine===false)return Promise.reject(new Error("You are offline. Connect to the internet once to activate your licence key."));
+ var b=new URLSearchParams();b.append("license_key",k);
+ return fetch(LICENCE_CHECK_URL,{method:"POST",body:b}).catch(function(){throw new Error("Could not reach the licence check. Check your internet and try again.")})
+  .then(function(r){return r.json().catch(function(){return {}})}).then(function(d){if(!d||!d.success)throw new Error(d&&d.message?d.message:"That licence key is not right. Check your Gumroad receipt email.");return true})}
+function activate(raw){var k=String(raw||"").trim().toUpperCase(),btn=$("gb");
+ if(!k){$("ge").textContent="Paste your licence key first.";return}
+ $("ge").textContent="";if(btn){btn.disabled=true;btn.textContent="Checking..."}
+ checkKey(k).then(function(){unlock(k)}).catch(function(e){$("ge").textContent=e.message;if(btn){btn.disabled=false;btn.textContent="Activate"}})}
+/* Phones that were already unlocked (before licence keys) keep working. The old shared code no longer unlocks new phones. */
+if(savedLic||saved===H){start()}
+else{g.style.display="flex";if(hc&&/^[A-Z0-9]{8}(-[A-Z0-9]{8}){3}$/.test(hc)){$("gc").value=hc;activate(hc)}}
+$("gf").addEventListener("submit",function(e){e.preventDefault();activate($("gc").value)});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 window.__app={S:function(){return S},go:go};
 window.addEventListener("error",function(e){try{console.error(e.error&&e.error.stack)}catch(x){}});
